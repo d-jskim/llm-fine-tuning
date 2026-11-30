@@ -1,0 +1,28 @@
+# 가공 데이터
+data/
+
+# 환경 변수와 비밀 값
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 로컬 저장소와 로그
+qdrant_storage/
+logs/
+*.log
+
+# OS·에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
