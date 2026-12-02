@@ -40,6 +40,10 @@ eda = [
     "pandas",
     "datasets",
     "ipykernel",
+    "transformers",
+    "jinja2",
+    "python-dotenv",
 ]
+
 
 

@@ -1588,7 +1588,7 @@ wheels = [
 ]
 
 [[package]]
-name = "manufacturing-doc-rag"
+name = "llm-fine-tuning"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
@@ -1619,7 +1619,10 @@ dev = [
 eda = [
     { name = "datasets" },
     { name = "ipykernel" },
+    { name = "jinja2" },
     { name = "pandas" },
+    { name = "python-dotenv" },
+    { name = "transformers" },
 ]
 
 [package.metadata]
@@ -1651,7 +1654,10 @@ dev = [
 eda = [
     { name = "datasets" },
     { name = "ipykernel" },
+    { name = "jinja2" },
     { name = "pandas" },
+    { name = "python-dotenv" },
+    { name = "transformers" },
 ]
 
 [[package]]
