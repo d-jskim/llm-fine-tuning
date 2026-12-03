@@ -14,11 +14,15 @@
     - 2026-11-30: 데이터셋 교체와 반복 실험을 위한 모듈화·설정 분리 원칙 추가
     - 2026-11-30: 원본 데이터 출처 파일의 명명·생성·기록 규칙 추가. 원본 버전은 리비전으로 구분하고, 출처 파일의 저장 시각은 UTC로 기록
     - 2026-11-30: 데이터 저장 경로·출처 파일명에 동일한 설정 변수를 사용하도록 규칙 추가
+    - 2026-12-02: 실행 ID 시각을 UTC로 표기하고 결과 파일에 UTC·한국 시간을 함께 기록하도록 변경. 같은 이름의 결과 파일이 있으면 저장하지 않도록 규칙 추가
+    - 2026-12-02: 분할 버전 코드(`d`) 추가. 05 실험부터 실행 ID에는 해당 실험이 사용하는 버전 코드만 넣도록 변경
+    - 2026-12-02: 노트북 단계의 설정은 결과 파일에 기록하고, 반복 실행 단계에서 `configs/`로 옮기도록 규칙 추가
+    - 2026-12-02: 실험 디렉토리에 `05_fine_tuning` 추가, 디렉토리 구조의 저장소 이름을 `llm-fine-tuning`으로 변경
 
 ## 1. 디렉토리 구조
 
 ```
-manufacturing-doc-rag/
+llm-fine-tuning/
 ├─ backend/                  # FastAPI 서비스
 │  ├─ api/                   # /health, /query 라우터
 │  ├─ core/                  # 설정, 로깅, 토큰 측정, 비용 기록
@@ -114,15 +118,20 @@ experiments/
 ├─ 01_token_budget/
 ├─ 02_chunking/
 ├─ 03_prompt/
-└─ 04_retrieval/
-    ├─ README.md             # 설계·가설·예측·결과·결론
-    ├─ config.yaml           # 고정 조건과 변수
-    ├─ run.py                # 실행 스크립트
+├─ 04_retrieval/
+│   ├─ README.md             # 설계·가설·예측·결과·결론
+│   ├─ config.yaml           # 고정 조건과 변수
+│   ├─ run.py                # 실행 스크립트
+│   └─ results/
+│       └─ {dataset}/
+│           ├─ {실행 ID}_{내용}.json   # 실험 결과
+│           ├─ report.yaml             # 보고서(목적·예측·결론), baseline 확정 시 작성
+│           └─ invalid/                # 무효 결과와 사유(README.md)
+└─ 05_fine_tuning/
     └─ results/
-        └─ {dataset}/
-            ├─ {실행 ID}_{내용}.json   # 실험 결과
-            ├─ report.yaml             # 보고서(목적·예측·결론), baseline 확정 시 작성
-            └─ invalid/                # 무효 결과와 사유(README.md)
+        └─ finance_legal/
+            ├─ eda_finance_legal.ipynb   # 데이터 탐색
+            └─ {실행 ID}_{내용}.json      # 분할 등 실험 결과
 
 configs/
 ├─ datasets.yaml             # 데이터셋별 ZIP 위치와 기대 PDF 수
@@ -134,6 +143,7 @@ configs/
 
 - **번호로 순서와 의존 관계 표시**: 앞 실험에서 결정한 값이 다음 실험의 고정 조건이 됨.
 - **부품 설정과 실험 설정 분리**: 데이터셋·청킹·임베딩·프롬프트·검색 방식 설정은 `configs/`에 한 번만 정의하고, 실험의 `config.yaml`은 버전 코드로 참조만 함.
+- **노트북 단계 설정**: 노트북에서 정한 설정(예: 분할 `d1`)은 노트북 설정 영역에 모아 정의하고, 결과 파일에 함께 기록함. 반복 실행 단계에 들어가면 `configs/`로 옮기며, 새 디렉토리는 2.3에 따라 먼저 논의함.
 - **결과 보관 기준**: 실험 결과는 JSON으로 통일하여 `results/{dataset}/`에 저장하고 커밋함. 대용량 원시 실행 결과는 `data/`와 Langfuse에 보관함.
 - **실행 단위**: 한 번 실행으로 여러 데이터셋·버전을 처리하더라도, 조건마다 실행 ID와 결과 파일을 따로 만듦. 조건이 다른 결과를 하나의 실행 ID로 묶지 않음.
 - **예측 먼저 기록**: 실험 README의 가설과 예측은 실행 전에 작성하고, 결과를 본 뒤 고치지 않음.
@@ -147,7 +157,8 @@ configs/
     - 외부 도구가 관례로 정한 파일 이름은 그대로 따름(예: `docker-compose.yaml`).
     - YAML 파일의 확장자는 `.yaml`로 통일함.
 - **버전 코드**: 한 번 사용한 코드는 재사용하지 않고, 설정이 바뀌면 번호를 올림.
-- **미사용 조건**: 실험에서 사용하지 않는 조건은 `p0`, `r0`처럼 0으로 표기함.
+- **미사용 조건**: 01~04 실험에서 사용하지 않는 조건은 `p0`, `r0`처럼 0으로 표기함.
+- **05 실험부터**: 실행 ID에는 해당 실험이 사용하는 버전 코드만 넣음. 사용하지 않는 조건을 0으로 채우지 않음.
 
 | 대상 | 코드 | 설정 파일 |
 |---|---|---|
@@ -156,16 +167,29 @@ configs/
 | 임베딩 | `m1`(`intfloat/multilingual-e5-base`) | `configs/embedding/m1.yaml` |
 | 프롬프트 | `p1`, `p2` | `configs/prompts/p1.yaml` |
 | 검색 방식 | `r1`(Naive), `r2`(Hybrid), `r3`(Hybrid+Reranker) | `configs/retrieval/r1.yaml` |
+| 분할 | `d1`, `d2` | 노트북 단계: 결과 파일에 설정 기록 |
 
 | 대상 | 형식 | 예시 |
 |---|---|---|
 | 실험 폴더 | `{번호2자리}_{주제}` | `02_chunking` |
-| 실행 ID | `e{실험번호}_{청킹}_{임베딩}_{프롬프트}_{검색}_{YYYYMMDD}_{HHMM}` | `e02_c2_m1_p0_r1_20261110_1926` |
+| 실행 ID(01~04) | `e{실험번호}_{청킹}_{임베딩}_{프롬프트}_{검색}_{YYYYMMDD}_{HHMM}` | `e02_c2_m1_p0_r1_20261110_1926` |
+| 실행 ID(05~) | `e{실험번호}_{사용 버전 코드}_{YYYYMMDD}_{HHMM}utc` | `e05_d1_20261202_0801utc` |
 | 결과 파일 | `results/{dataset}/{실행 ID}_{내용}.json` | `results/manufacturing_basic/e02_c2_m1_p0_r1_20261110_1926_retrieval.json` |
 | Qdrant Collection | `{데이터셋}_{청킹}_{임베딩}` | `manufacturing_basic_c2_m1` |
 | 원본 데이터 출처 파일 | `{데이터명}_{하위유형}_{리비전앞12자리}_source.json` | `finance_legal_span_extraction_how_862644c8087f_source.json` |
 
-- 임베딩 코드를追加하기 전에 실행한 결과(01 토큰 한도 실험, 02 청크 생성 단계)는 실행 ID에 임베딩 자리가 없음(예: `e01_c0_p0_r0_…`).
+- 임베딩 코드를 추가하기 전에 실행한 결과(01 토큰 한도 실험, 02 청크 생성 단계)는 실행 ID에 임베딩 자리가 없음(예: `e01_c0_p0_r0_…`).
+
+### 4.1. 실행 ID 시각 기준
+
+- **규칙 추가일**: 2026-12-02
+- 실행 ID의 시각은 UTC로 쓰고 뒤에 `utc`를 붙임.
+    - 예: `e05_d1_20261202_0801utc`
+- 결과 파일 안에 생성 시각을 두 가지로 함께 기록함.
+    - `created_at_utc`: UTC, `+00:00` 포함
+    - `created_at_kst`: 한국 시간, `+09:00` 포함
+- 같은 이름의 결과 파일이 이미 있으면 저장하지 않고 중단함. 덮어쓰지 않음.
+- 이 규칙 이전에 만든 실행 ID(예: `e01_c0_p0_r0_20261110_1801`)는 시간대 기록이 없으며, 일괄 변경하지 않음.
 
 ## 5. 원본 데이터 출처 관리
 
@@ -236,7 +260,7 @@ configs/
 |---|---|
 | 요청 하나 | trace, `request_id` = trace ID |
 | 실행 ID | trace의 tag와 metadata |
-| 버전 코드(`c`, `m`, `p`, `r`), 질문 ID | trace metadata에 각각 저장 |
+| 버전 코드(`c`, `m`, `p`, `r`, `d`), 질문 ID | trace metadata에 각각 저장 |
 | 요청 출처 | trace metadata `source`(`service` 또는 `evaluation`) |
 | Hit@k, Recall@k, Faithfulness, Judge 네 항목 | trace에 연결하는 score |
 | 평가 질문 묶음 | Dataset |
