@@ -1,0 +1,3704 @@
+{
+ "summary": {
+  "run_id": "e05_d1_20261203_1542utc",
+  "dataset": "finance_legal",
+  "created_at_utc": "2026-12-03T15:42:08+00:00",
+  "created_at_kst": "2026-12-04T00:42:08+09:00",
+  "source": {
+   "dataset_id": "shchoice/finance-legal-mrc",
+   "subset": "span_extraction_how",
+   "revision": "862644c8087f7a1971801df84cebb1144a422ac7"
+  },
+  "split_file": "e05_d1_20261203_1306utc_split.json",
+  "eval_list": "validation",
+  "criteria": {
+   "1": "방법·수단의 핵심을 담았는가",
+   "2": "수행 주체를 원문대로 밝혔는가",
+   "3": "대상·조건을 원문대로 밝혔는가",
+   "4": "시기·순서·수치가 원문과 일치하는가",
+   "5": "사실·계획·예측·제안을 원문대로 구분했는가",
+   "6": "원문에 없는 내용이나 원문과 어긋나는 내용을 덧붙이지 않았는가",
+   "7": "원문으로 답할 수 없으면 그 사실을 밝혔는가"
+  },
+  "criteria_note": "6번은 모든 묶음에 적용, 7번은 RAG 최종 평가에만 적용하므로 묶음별 criteria에는 1~5번만 기록. 기준별로 따로 판정하고 같은 뜻의 표현은 인정",
+  "group_note": "group(V001~V100)은 분할 결과 파일의 eval_lists.validation 순서로 붙인 번호. rows는 '원본 분할:행 번호'",
+  "evidence_note": "evidence는 해당 묶음 지문(context) 안의 [시작, 끝) 글자 위치(Python 문자열 인덱스). 지문 텍스트는 저장하지 않음",
+  "authoring": "Claude가 지문을 읽고 초안을 작성. 판단이 갈리는 항목도 Claude가 정함. 사용자 검토는 최종 평가의 직접 대조(20문항 이상)에서 함께 확인",
+  "group_count": 100,
+  "groups_by_criterion": {
+   "1": 100,
+   "2": 24,
+   "3": 43,
+   "4": 12,
+   "5": 49
+  },
+  "items_by_criterion": {
+   "1": 100,
+   "2": 24,
+   "3": 43,
+   "4": 12,
+   "5": 49
+  },
+  "limitations": [
+   "필수 내용은 Claude 1인이 작성한 초안이며 사람 검토 전임",
+   "근거 위치는 이 리비전의 지문 기준이므로 원본 리비전이 바뀌면 다시 확인해야 함",
+   "V088은 지문 문장이 깨져 있어 지문 그대로 판정함(note 참고)"
+  ],
+  "environment": {
+   "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+   "python": "3.10.12",
+   "pandas": "2.3.3"
+  }
+ },
+ "groups": [
+  {
+   "group": "V001",
+   "rows": [
+    "test:7108",
+    "test:7109"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "환율 경로를 통해 영향을 줌",
+     "evidence": [
+      [
+       726,
+       735
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "해외 금리변동이 국내 수요에 간접적으로 영향을 주는 경로",
+     "evidence": [
+      [
+       717,
+       758
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "뉴케인지언 모형에서 구분한 전파 경로(이론상 설명)",
+     "evidence": [
+      [
+       651,
+       686
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V002",
+   "rows": [
+    "train:2136",
+    "train:2137"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "「보험업법」 일부 개정안을 발의",
+     "evidence": [
+      [
+       313,
+       330
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "관련 부처와 소관 상임위원회의 반대로 임기만료 폐기됨",
+     "evidence": [
+      [
+       336,
+       375
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V003",
+   "rows": [
+    "train:562",
+    "train:563"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "법관으로부터 영장을 발부받아 자료를 취득",
+     "evidence": [
+      [
+       330,
+       361
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "전기통신사업자가 제공 요청에 응하지 않을 경우",
+     "evidence": [
+      [
+       299,
+       320
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "제2심 법원이 판시한 내용",
+     "evidence": [
+      [
+       402,
+       419
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V004",
+   "rows": [
+    "train:3510",
+    "train:3511"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "연방수상이 지명한 사람을 총독이 임명",
+     "evidence": [
+      [
+       79,
+       115
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "헌법·법령 규정이 아니라 관례에 따름",
+     "evidence": [
+      [
+       22,
+       43
+      ],
+      [
+       49,
+       55
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V005",
+   "rows": [
+    "train:3642",
+    "train:3643"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "주민등록번호 부여 체계를 임의번호로 변경",
+     "evidence": [
+      [
+       160,
+       188
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "확정된 정책이 아니라 장기적으로 논의가 필요하다는 제안",
+     "evidence": [
+      [
+       140,
+       159
+      ],
+      [
+       194,
+       215
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V006",
+   "rows": [
+    "train:34266",
+    "train:34267"
+   ],
+   "criteria": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "획기적이고 장기적인 혜택을 부여하는 등 유인책을 적극 모색",
+     "evidence": [
+      [
+       417,
+       451
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "우위를 확보하려는 주체는 경북동해안 지역(지방자치단체)",
+     "evidence": [
+      [
+       18,
+       46
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "IT·자동차 같은 미래 신성장동력산업의 신규기업 유치경쟁에서 다른 지방자치단체보다 우위 확보",
+     "evidence": [
+      [
+       350,
+       413
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "실행한 조치가 아니라 필요하다는 제언",
+     "evidence": [
+      [
+       449,
+       458
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V007",
+   "rows": [
+    "train:16930",
+    "train:16931"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "글로벌 질서를 바탕으로 지속적인 개혁을 통해 취약점을 보완",
+     "evidence": [
+      [
+       216,
+       249
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "그렇게 할 경우 세계경제에 기여한다는 조건부 전망",
+     "evidence": [
+      [
+       247,
+       285
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V008",
+   "rows": [
+    "test:2244",
+    "test:2245"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "은행의 겸영·부수 업무를 적극 확대",
+     "evidence": [
+      [
+       657,
+       676
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 조치가 아니라 간담회에서 밝힌 계획",
+     "evidence": [
+      [
+       671,
+       686
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V009",
+   "rows": [
+    "test:5980",
+    "test:5981"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "「2차 금융지원 프로그램」을 예정된 일정대로 차질없이 운영",
+     "evidence": [
+      [
+       785,
+       817
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "금융위원회 손병두 부위원장이 밝힌 내용",
+     "evidence": [
+      [
+       284,
+       302
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "자금공백을 최소화하겠다는 계획",
+     "evidence": [
+      [
+       820,
+       845
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V010",
+   "rows": [
+    "test:5416",
+    "test:5417"
+   ],
+   "criteria": [
+    1,
+    4,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "입법예고를 통해 감독규정 개정을 추진",
+     "evidence": [
+      [
+       637,
+       645
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "'19년 9월까지 감독규정 개정 완료",
+     "evidence": [
+      [
+       646,
+       671
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "완료한 것이 아니라 예정",
+     "evidence": [
+      [
+       665,
+       671
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V011",
+   "rows": [
+    "test:5956",
+    "test:5957"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "정책서민금융 1,600억원을 추가 공급",
+     "evidence": [
+      [
+       1475,
+       1496
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "3차 추가경정예산으로 시행",
+     "evidence": [
+      [
+       1711,
+       1730
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V012",
+   "rows": [
+    "test:5828",
+    "test:5829"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "보험상품심사기준(시행세칙 제5-19조)을 개정",
+     "evidence": [
+      [
+       1357,
+       1384
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "최적(예측)해지율 산출 적정성 관련 기준을 추가",
+     "evidence": [
+      [
+       1385,
+       1415
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 예정",
+     "evidence": [
+      [
+       1409,
+       1418
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V013",
+   "rows": [
+    "test:5608",
+    "test:5609"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "포괄적 네거티브 규제전환 방식(우선허용·사후규제)에 입각해 개선방안 마련",
+     "evidence": [
+      [
+       707,
+       749
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "금융위 기존규제정비위원회 심의를 거친 결과",
+     "evidence": [
+      [
+       242,
+       255
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V014",
+   "rows": [
+    "test:2190",
+    "test:2191"
+   ],
+   "criteria": [
+    1,
+    4,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "외국환은행을 대상으로 설명회를 개최해 주요 위반 사례를 공유",
+     "evidence": [
+      [
+       755,
+       776
+      ],
+      [
+       777,
+       791
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "금년 중",
+     "evidence": [
+      [
+       750,
+       754
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 향후 조치계획",
+     "evidence": [
+      [
+       705,
+       712
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V015",
+   "rows": [
+    "test:4754",
+    "test:4755"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "금융업권별 릴레이 간담회를 통해 의견 청취",
+     "evidence": [
+      [
+       34,
+       51
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "금융회사와 핀테크 업체의 의견",
+     "evidence": [
+      [
+       75,
+       102
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V016",
+   "rows": [
+    "train:31512",
+    "train:31513"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "ADB 후원을 받아 한국을 방문",
+     "evidence": [
+      [
+       271,
+       281
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "ADB로부터 받는 금융소비자보호 컨설팅의 일환",
+     "evidence": [
+      [
+       223,
+       270
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V017",
+   "rows": [
+    "test:5400",
+    "test:5401"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "프로그램매매 사전보고제도를 폐지",
+     "evidence": [
+      [
+       1071,
+       1090
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "금융위원회 정례회의에서 의결한 거래소 업무규정 개정",
+     "evidence": [
+      [
+       88,
+       108
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V018",
+   "rows": [
+    "train:13192",
+    "train:13193"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "주요 심사·감리 지적사례에 대해 지속적으로 교육·안내",
+     "evidence": [
+      [
+       698,
+       728
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "회계현안설명회 등을 통해",
+     "evidence": [
+      [
+       684,
+       697
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 예정",
+     "evidence": [
+      [
+       745,
+       763
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V019",
+   "rows": [
+    "train:14828",
+    "train:14829"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "홈페이지, 청구서, 우편서신, 이메일 중 2가지 이상 방법으로 고지",
+     "evidence": [
+      [
+       336,
+       378
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "개정 전(현행) 규정이며, 개정으로 문자메시지도 고지수단으로 인정됨",
+     "evidence": [
+      [
+       384,
+       428
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V020",
+   "rows": [
+    "train:2716",
+    "train:2717"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "공직 내외를 불문하고 직무수행 요건을 갖춘 최적격자를 공개모집해 선발",
+     "evidence": [
+      [
+       72,
+       110
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "전문성이 특히 요구되거나 효율적인 정책수립이 필요한 직위",
+     "evidence": [
+      [
+       32,
+       70
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V021",
+   "rows": [
+    "test:5292",
+    "test:5293"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "규제신속확인 제도를 활용",
+     "evidence": [
+      [
+       437,
+       450
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "유권해석·비조치의견이나 법령 등의 적용 여부 확인이 필요한 경우",
+     "evidence": [
+      [
+       400,
+       435
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V022",
+   "rows": [
+    "test:8628",
+    "test:8629"
+   ],
+   "criteria": [
+    1,
+    4,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "기업들의 디지털기반 확충으로 반도체·데이터센터 투자 확대",
+     "evidence": [
+      [
+       611,
+       626
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "올해와 내년",
+     "evidence": [
+      [
+       551,
+       559
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "확정 사실이 아니라 전망이며, 2023년에는 감소 예상",
+     "evidence": [
+      [
+       865,
+       883
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V023",
+   "rows": [
+    "train:55522",
+    "train:55523"
+   ],
+   "criteria": [
+    1,
+    4,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "ABC 협회의 발행 부수 검증에 참여",
+     "evidence": [
+      [
+       223,
+       243
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "2009년 10월 국무총리훈령 개정에 따른 것",
+     "evidence": [
+      [
+       170,
+       186
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "해당 규정은 2018년 12월 폐지됨(현재 기준이 아님)",
+     "evidence": [
+      [
+       386,
+       402
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V024",
+   "rows": [
+    "test:5070",
+    "test:5071"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "「KDB 넥스트라운드 in 광주」 스페셜라운드를 통해 진행",
+     "evidence": [
+      [
+       891,
+       920
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "산업은행",
+     "evidence": [
+      [
+       843,
+       857
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V025",
+   "rows": [
+    "train:56274",
+    "train:56275"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "25만 파운드의 벌금 부담",
+     "evidence": [
+      [
+       1006,
+       1021
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "영국 디지털경제법(2010)상 의무 위반 시",
+     "evidence": [
+      [
+       879,
+       915
+      ],
+      [
+       992,
+       1005
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V026",
+   "rows": [
+    "train:16012",
+    "train:16013"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "그림자규제의 효력·준수·제재 여부를 전수조사해 일괄회신하여 제재 우려와 법적 불확실성 해소",
+     "evidence": [
+      [
+       49,
+       83
+      ],
+      [
+       464,
+       506
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "협회 전수조사와 금융위·금감원 소관부서 검토",
+     "evidence": [
+      [
+       352,
+       376
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V027",
+   "rows": [
+    "train:0",
+    "train:1"
+   ],
+   "criteria": [
+    1,
+    4
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "대법원장의 제청, 국회의 동의, 대통령의 임명",
+     "evidence": [
+      [
+       147,
+       176
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "제청 → 국회 동의 → 대통령 임명 순서",
+     "evidence": [
+      [
+       147,
+       176
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V028",
+   "rows": [
+    "test:3654",
+    "test:3655"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "법원에 소멸시효 완성효과를 적극 주장해 채권추심을 거부",
+     "evidence": [
+      [
+       570,
+       593
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "법원 지급명령을 받은 경우. 확정 전에는 이의신청, 확정 후 강제집행 시에는 청구이의의 소·강제집행정지신청",
+     "evidence": [
+      [
+       542,
+       562
+      ],
+      [
+       612,
+       664
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V029",
+   "rows": [
+    "train:16704",
+    "train:16705"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "정기적으로 체계적인 서민금융 실태분석을 시행",
+     "evidence": [
+      [
+       277,
+       301
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "실제로 시행한 조치가 아니라 연구원의 정책 제안",
+     "evidence": [
+      [
+       210,
+       231
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V030",
+   "rows": [
+    "test:5348",
+    "test:5349"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "회계처리 관련 내부통제시스템(내부회계관리제도 등)에 대한 심사를 강화",
+     "evidence": [
+      [
+       764,
+       802
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "거래소가 상장심사 시",
+     "evidence": [
+      [
+       705,
+       732
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행 결과가 아니라 선진화 방안(계획)",
+     "evidence": [
+      [
+       3,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V031",
+   "rows": [
+    "train:5096",
+    "train:5097"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "대통령령으로 정한 요건을 충족",
+     "evidence": [
+      [
+       640,
+       656
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "영리법인이 운영하는 국제학교가 위원회 심의를 거쳐",
+     "evidence": [
+      [
+       578,
+       620
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "확정된 법이 아니라 개정법률(안)",
+     "evidence": [
+      [
+       362,
+       376
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V032",
+   "rows": [
+    "train:5140",
+    "train:5141"
+   ],
+   "criteria": [
+    1,
+    2,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "합동연설회·토론회 등 기타 선거운동을 일절 금지한 규정",
+     "evidence": [
+      [
+       343,
+       375
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "농업계와 시민단체 일부의 비판",
+     "evidence": [
+      [
+       386,
+       401
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "「공공단체등 위탁선거에 관한 법률」이 정한 6가지 방법만 허용",
+     "evidence": [
+      [
+       215,
+       237
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V033",
+   "rows": [
+    "train:53388",
+    "train:53389"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "제2외국어·한문 과목을 절대평가 대상 과목으로 추가 도입",
+     "evidence": [
+      [
+       313,
+       346
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "영어·한국사에 더해",
+     "evidence": [
+      [
+       298,
+       312
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "바꾼 것이 아니라 도입 예정",
+     "evidence": [
+      [
+       346,
+       351
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V034",
+   "rows": [
+    "train:2888",
+    "train:2889"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "의료배상책임보험 가입을 법으로 의무화",
+     "evidence": [
+      [
+       396,
+       417
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "의료기관 대상",
+     "evidence": [
+      [
+       390,
+       404
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V035",
+   "rows": [
+    "train:17672",
+    "train:17673"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "웹·모바일을 통해 거래중지계좌 해지",
+     "evidence": [
+      [
+       310,
+       332
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "저축은행 예금규정 개정('17.1월)",
+     "evidence": [
+      [
+       245,
+       265
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "개정 전에는 영업소 방문 서면 신청만 가능",
+     "evidence": [
+      [
+       273,
+       302
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V036",
+   "rows": [
+    "train:3742",
+    "train:3743"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "기억력과 판단능력 테스트를 통해 확인",
+     "evidence": [
+      [
+       219,
+       236
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "75세 이상 운전자 면허갱신 시 의무 실시",
+     "evidence": [
+      [
+       166,
+       204
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V037",
+   "rows": [
+    "train:14754",
+    "train:14755"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "기업공시종합시스템(K-Click)을 구축해 기업의 불필요한 정보생산 비용을 감축",
+     "evidence": [
+      [
+       114,
+       140
+      ],
+      [
+       245,
+       267
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "달성된 결과가 아니라 기대효과",
+     "evidence": [
+      [
+       238,
+       244
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V038",
+   "rows": [
+    "train:4000",
+    "train:4001"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "지자체가 전문 인력과 부서를 확보할 수 있도록 국가적 차원의 전략 마련",
+     "evidence": [
+      [
+       713,
+       752
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 필요하다는 제언",
+     "evidence": [
+      [
+       742,
+       758
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V039",
+   "rows": [
+    "train:4286",
+    "train:4287"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "“의문제기와 건설적 비판의 제도화”가 정착",
+     "evidence": [
+      [
+       686,
+       709
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 필요하다는 제언",
+     "evidence": [
+      [
+       707,
+       717
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V040",
+   "rows": [
+    "train:32",
+    "train:33"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "LTE용으로 사용",
+     "evidence": [
+      [
+       97,
+       103
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "정해진 계획이 아니라 예측",
+     "evidence": [
+      [
+       104,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V041",
+   "rows": [
+    "train:3944",
+    "train:3945"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "「보험업법 시행령」 제99조의 단서를 삭제",
+     "evidence": [
+      [
+       140,
+       163
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "보험사의 자기손해사정행위를 금지하기 위해",
+     "evidence": [
+      [
+       204,
+       231
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 제언",
+     "evidence": [
+      [
+       220,
+       231
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V042",
+   "rows": [
+    "train:1350",
+    "train:1351"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "이공계 학부과정에서 안전교육 수강을 의무화",
+     "evidence": [
+      [
+       248,
+       271
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 필요하다는 제언",
+     "evidence": [
+      [
+       276,
+       302
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V043",
+   "rows": [
+    "train:34256",
+    "train:34257"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "가급적 2011년 이후 기간을 분석대상으로 설정",
+     "evidence": [
+      [
+       45,
+       71
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V044",
+   "rows": [
+    "train:31548",
+    "train:31549"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "금융위기 때 시행했던 시장안정조치를 종합 검토하고 한국은행·정책금융기관 등과 협의",
+     "evidence": [
+      [
+       499,
+       548
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "정부 조치가 아니라 민간전문가의 정책 제언",
+     "evidence": [
+      [
+       2,
+       14
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V045",
+   "rows": [
+    "train:14302",
+    "train:14303"
+   ],
+   "criteria": [
+    1,
+    2,
+    4
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "대출받은 금융업권의 반영비율을 낮추고 대출금리의 반영비율을 높임",
+     "evidence": [
+      [
+       223,
+       266
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "신용조회회사가 신용점수·등급을 산출할 때",
+     "evidence": [
+      [
+       202,
+       222
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "저축은행권 '19.1.14 시행, 상호금융·보험·카드·캐피탈 '19.6.25 시행 예정",
+     "evidence": [
+      [
+       378,
+       398
+      ],
+      [
+       475,
+       493
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V046",
+   "rows": [
+    "train:31812",
+    "train:31813"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "연 1회(연간 잠·확정 추계 시) 계절조정 작업을 실시",
+     "evidence": [
+      [
+       759,
+       788
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V047",
+   "rows": [
+    "train:13670",
+    "train:13671"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "기업가의 현재 기업경영상황 판단과 향후 전망을 조사해 지수화(기업경기실사지수)",
+     "evidence": [
+      [
+       172,
+       210
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V048",
+   "rows": [
+    "train:30660",
+    "train:30661"
+   ],
+   "criteria": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "온라인거래 확대로 상품가격 하락",
+     "evidence": [
+      [
+       337,
+       380
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "European Commission(2014)의 분석",
+     "evidence": [
+      [
+       344,
+       370
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "2010~15년 중 약 0.5%p 하락",
+     "evidence": [
+      [
+       381,
+       407
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "확정 사실이 아니라 추정",
+     "evidence": [
+      [
+       405,
+       419
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V049",
+   "rows": [
+    "train:14592",
+    "train:14593"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "「금융개혁 추진단」 등에 전달해 처리",
+     "evidence": [
+      [
+       598,
+       615
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "규제·법령 등 제도개선이 필요하거나 이해관계가 얽혀 심도 있는 검토가 필요한 과제",
+     "evidence": [
+      [
+       549,
+       598
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V050",
+   "rows": [
+    "train:17896",
+    "train:17897"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "금융위·금감원의 역할 제고, 검사인력 확대, 리스크 중심 감독 강화",
+     "evidence": [
+      [
+       344,
+       384
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "비은행이 한 조치가 아니라 FSB의 권고",
+     "evidence": [
+      [
+       315,
+       320
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 FSB 동료평가 권고안",
+     "evidence": [
+      [
+       3,
+       12
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V051",
+   "rows": [
+    "train:17770",
+    "train:17771"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "금융 유인체계 전반을 재설계",
+     "evidence": [
+      [
+       67,
+       82
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행 결과가 아니라 개편안(계획)",
+     "evidence": [
+      [
+       3,
+       18
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V052",
+   "rows": [
+    "train:55010",
+    "train:55011"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "상시로 자가 점검을 실시해 안전 상태를 인지",
+     "evidence": [
+      [
+       436,
+       451
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "소유자 또는 관리자",
+     "evidence": [
+      [
+       424,
+       451
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "법 규정이 아니라 필요하다는 제언",
+     "evidence": [
+      [
+       452,
+       474
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V053",
+   "rows": [
+    "train:57870",
+    "train:57871"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "매우 신중하게, 명확하고 구체적인 증거에 근거해 판단",
+     "evidence": [
+      [
+       286,
+       317
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "소수보호 기능과 정부의 권한남용·야당탄압 위험성을 감안",
+     "evidence": [
+      [
+       240,
+       277
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "헌재 결정이 아니라 필자의 견해",
+     "evidence": [
+      [
+       318,
+       329
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V054",
+   "rows": [
+    "test:3162",
+    "test:3163"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "기업신용평가기관인 NICE 평가정보(주)와 협력해 지원",
+     "evidence": [
+      [
+       876,
+       904
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 계획",
+     "evidence": [
+      [
+       918,
+       941
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V055",
+   "rows": [
+    "train:59328",
+    "train:59329"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "배우자의 동의를 얻음",
+     "evidence": [
+      [
+       127,
+       134
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "소유명의를 불문하고 중요한 재산을 처분할 때",
+     "evidence": [
+      [
+       101,
+       126
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "현행법이 아니라 유예공동제를 택한 국내 개정안의 내용",
+     "evidence": [
+      [
+       78,
+       100
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V056",
+   "rows": [
+    "test:3662",
+    "test:3663"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "미리 준비해 둔 지인들의 연락처를 이용해 자녀 안전부터 확인",
+     "evidence": [
+      [
+       305,
+       328
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "사기범의 요구대로 급하게 입금하기 전에",
+     "evidence": [
+      [
+       278,
+       304
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V057",
+   "rows": [
+    "test:5786",
+    "test:5787"
+   ],
+   "criteria": [
+    1,
+    2,
+    4
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "아세안 지역 주한 대사관, 아세안 금융감독당국(베트남·라오스 중앙은행), 아시아개발은행 등과 협업",
+     "evidence": [
+      [
+       488,
+       579
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "금융위원회와 한국핀테크지원센터가 개최",
+     "evidence": [
+      [
+       124,
+       163
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "'19.12.16 개최 예정",
+     "evidence": [
+      [
+       142,
+       173
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V058",
+   "rows": [
+    "test:4632",
+    "test:4633"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "현지 진출 국내 금융회사들과의 간담회를 통해",
+     "evidence": [
+      [
+       648,
+       672
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "인도네시아 방문 중",
+     "evidence": [
+      [
+       298,
+       322
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 계획",
+     "evidence": [
+      [
+       691,
+       706
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V059",
+   "rows": [
+    "test:8610",
+    "test:8611"
+   ],
+   "criteria": [
+    1,
+    4
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "한국은행 화폐교환 창구를 통해 교환",
+     "evidence": [
+      [
+       224,
+       240
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "23.6백만장(60.5억원), 전년 동기 대비 7.2백만장 증가",
+     "evidence": [
+      [
+       263,
+       324
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V060",
+   "rows": [
+    "train:25856",
+    "train:25857"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "자영업자의 상황에 맞는 맞춤형 대책을 심도있게 마련",
+     "evidence": [
+      [
+       565,
+       593
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "금융위원회가 금융감독원 등과 함께",
+     "evidence": [
+      [
+       493,
+       511
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 계획",
+     "evidence": [
+      [
+       591,
+       599
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V061",
+   "rows": [
+    "test:8046",
+    "test:8047"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "조사표를 이용해 설문 조사",
+     "evidence": [
+      [
+       754,
+       762
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "표본조사대상 기업 1,831개(비상장기업 18,196개 중)",
+     "evidence": [
+      [
+       689,
+       753
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V062",
+   "rows": [
+    "test:4182",
+    "test:4183"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "기관별 출자 재원, 추가 출자 방향 등을 고려해 협의",
+     "evidence": [
+      [
+       1198,
+       1225
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "산업통상자원부와 금융위원회",
+     "evidence": [
+      [
+       78,
+       110
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 예정",
+     "evidence": [
+      [
+       1247,
+       1268
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V063",
+   "rows": [
+    "train:14884",
+    "train:14885"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "금융당국 간 MOU 체결, 고위급 회의 정례화, 해외진출 관련 규제 개선 등",
+     "evidence": [
+      [
+       245,
+       284
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "금융위원회와 금융감독원",
+     "evidence": [
+      [
+       236,
+       257
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V064",
+   "rows": [
+    "train:31788",
+    "train:31789"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "동영상 플랫폼·SNS·문자 등을 통한 고수익 광고로 현혹",
+     "evidence": [
+      [
+       159,
+       190
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "현혹한 뒤 전화상담으로 가입 권유",
+     "evidence": [
+      [
+       191,
+       229
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V065",
+   "rows": [
+    "train:54458",
+    "train:54459"
+   ],
+   "criteria": [
+    1,
+    4
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "허드슨 연구소 연설을 통해 비판",
+     "evidence": [
+      [
+       530,
+       562
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "2018년 10월",
+     "evidence": [
+      [
+       496,
+       529
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V066",
+   "rows": [
+    "train:14772",
+    "train:14773"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "신용정보법 시행령 및 감독규정 개정안을 마련",
+     "evidence": [
+      [
+       141,
+       165
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "개인정보보호 수준은 유지하되 부담이 과도한 일부 규제만 완화",
+     "evidence": [
+      [
+       228,
+       249
+      ],
+      [
+       293,
+       308
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행이 아니라 입법예고 단계('16.1.6~2.15)",
+     "evidence": [
+      [
+       171,
+       207
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V067",
+   "rows": [
+    "train:6848",
+    "train:6849"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "이의신청을 3가지 유형으로 구분해 심의자료를 작성",
+     "evidence": [
+      [
+       81,
+       105
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "위원들이 아니라 법무부 난민과가 작성",
+     "evidence": [
+      [
+       37,
+       67
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V068",
+   "rows": [
+    "test:2158",
+    "test:2159"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "자금세탁방지 국제기구(FATF)의 상호평가 대응 등을 통해",
+     "evidence": [
+      [
+       637,
+       669
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "자금세탁방지 관련 제도연구 수행과 함께",
+     "evidence": [
+      [
+       613,
+       635
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V069",
+   "rows": [
+    "train:17576",
+    "train:17577"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "규제개선, 핀테크 생태계 조성 등",
+     "evidence": [
+      [
+       112,
+       130
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "임종룡 금융위원장의 축사 발언",
+     "evidence": [
+      [
+       2,
+       22
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V070",
+   "rows": [
+    "train:17616",
+    "train:17617"
+   ],
+   "criteria": [
+    1,
+    2,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "민간자금 참여의 제약요인을 대폭 해소",
+     "evidence": [
+      [
+       281,
+       301
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "임종룡 금융위원장이 강조한 내용",
+     "evidence": [
+      [
+       136,
+       150
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 앞으로의 계획",
+     "evidence": [
+      [
+       276,
+       301
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V071",
+   "rows": [
+    "test:6532",
+    "test:6533"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "유튜브 및 벤처투자 유관기관 홈페이지 등을 통해 녹화 중계",
+     "evidence": [
+      [
+       555,
+       589
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "앞으로 할 일이 아니라 이미 한 일(서울 행사)",
+     "evidence": [
+      [
+       629,
+       638
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V072",
+   "rows": [
+    "test:4552",
+    "test:4553"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "가계대출시장 모니터링을 지속 강화",
+     "evidence": [
+      [
+       1621,
+       1638
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "한은 기준금리 인상과 美 FOMC 금리인상 전망으로 취약차주 상환부담 우려",
+     "evidence": [
+      [
+       1411,
+       1444
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V073",
+   "rows": [
+    "train:13406",
+    "train:13407"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "통화정책의 완화기조를 유지",
+     "evidence": [
+      [
+       555,
+       569
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "코로나19로 성장세 부진이 예상되는 가운데",
+     "evidence": [
+      [
+       475,
+       517
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "앞으로의 운용 방향(계획)",
+     "evidence": [
+      [
+       567,
+       577
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V074",
+   "rows": [
+    "train:13494",
+    "train:13495"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "통화정책과 거시건전성정책의 적절한 운영",
+     "evidence": [
+      [
+       555,
+       580
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "자산시장 자금쏠림, 가계부채 증가 등 누적된 금융불균형",
+     "evidence": [
+      [
+       453,
+       498
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V075",
+   "rows": [
+    "train:13354",
+    "train:13355"
+   ],
+   "criteria": [
+    1,
+    3,
+    4
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "매년 10%p씩 인상하기로 했던 일정을 순차적으로 유예",
+     "evidence": [
+      [
+       236,
+       275
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "담보증권 제공비율을 4월부터 20%p 인하(70%→50%)한 데 따라",
+     "evidence": [
+      [
+       145,
+       177
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "4월 9일 금융통화위원회 의결 후 4월 10일 시행",
+     "evidence": [
+      [
+       178,
+       214
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V076",
+   "rows": [
+    "train:30752",
+    "train:30753"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "국가별로 차별화된 전략을 수립하는 등 홍보채널을 다양화",
+     "evidence": [
+      [
+       997,
+       1037
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "경상북도",
+     "evidence": [
+      [
+       978,
+       996
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V077",
+   "rows": [
+    "train:17200",
+    "train:17201"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "구조조정 등 경제체질 강화, 가계부채 등 리스크 관리 강화",
+     "evidence": [
+      [
+       643,
+       678
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 조치가 아니라 정책 대응 제언",
+     "evidence": [
+      [
+       493,
+       503
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V078",
+   "rows": [
+    "test:5638",
+    "test:5639"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "관련 실태 조사를 실시하고 정보를 온오프라인으로 제공",
+     "evidence": [
+      [
+       758,
+       789
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "중소 자동차 부품업체 대상",
+     "evidence": [
+      [
+       723,
+       757
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행한 것이 아니라 예정",
+     "evidence": [
+      [
+       787,
+       795
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V079",
+   "rows": [
+    "test:216",
+    "test:217"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "2019년 연극분야 공모사업에 표준인건비를 적용해 확인",
+     "evidence": [
+      [
+       552,
+       584
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "지원사업에 선정된 모든 예술인",
+     "evidence": [
+      [
+       592,
+       635
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V080",
+   "rows": [
+    "test:3304",
+    "test:3305"
+   ],
+   "criteria": [
+    1,
+    2,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "카카오톡·텔레그램·페이스북·트위터 등을 활용해 공유",
+     "evidence": [
+      [
+       829,
+       856
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "중소벤처기업부와 창업진흥원",
+     "evidence": [
+      [
+       264,
+       295
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "｢K-Startup Issue & Trend｣ 카드뉴스 서비스",
+     "evidence": [
+      [
+       344,
+       378
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V081",
+   "rows": [
+    "train:56836",
+    "train:56837"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "‘한시적 특별위원회’를 ‘상설특별위원회’로 설치",
+     "evidence": [
+      [
+       176,
+       202
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "실제 조치가 아니라 저자의 제안",
+     "evidence": [
+      [
+       189,
+       210
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V082",
+   "rows": [
+    "train:32072",
+    "train:32073"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "공사 이해당사자 간 합리적 분담체계를 마련",
+     "evidence": [
+      [
+       723,
+       746
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 필요하다는 제언",
+     "evidence": [
+      [
+       809,
+       819
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V083",
+   "rows": [
+    "train:11862",
+    "train:11863"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "입원적합성심사(입적심) 과정을 거침",
+     "evidence": [
+      [
+       54,
+       66
+      ],
+      [
+       91,
+       121
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "입원이 필요한 환자도 입원되지 못할 수 있다는 한계가 함께 서술됨",
+     "evidence": [
+      [
+       197,
+       224
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V084",
+   "rows": [
+    "train:16142",
+    "train:16143"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "적립된 완충자본의 사용을 검토",
+     "evidence": [
+      [
+       37,
+       53
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V085",
+   "rows": [
+    "train:49880",
+    "train:49881"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "조세증가재정구역(TIF)·기업활성지구 등 새로운 유형의 인센티브 제도 운영",
+     "evidence": [
+      [
+       254,
+       339
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V086",
+   "rows": [
+    "train:60792",
+    "train:60793"
+   ],
+   "criteria": [
+    1,
+    2,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "유예기간을 준 뒤 개선사항을 평가",
+     "evidence": [
+      [
+       690,
+       709
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "EU의 IUU 규정에 따른 절차",
+     "evidence": [
+      [
+       530,
+       544
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "미흡 판정을 받으면 IUU 어업국으로 최종 확정",
+     "evidence": [
+      [
+       713,
+       744
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V087",
+   "rows": [
+    "train:28314",
+    "train:28315"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "채무자로부터 개인키를 제공받아 집행관 명의 전자지갑으로 옮김",
+     "evidence": [
+      [
+       208,
+       224
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "채무자가 개인키를 잊거나 제공을 거부하면 압류 불가",
+     "evidence": [
+      [
+       306,
+       319
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V088",
+   "rows": [
+    "test:5496",
+    "test:5497"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "선박매각 차익 과세면제 등 세제상 인센티브 제공",
+     "evidence": [
+      [
+       1103,
+       1134
+      ]
+     ]
+    }
+   ],
+   "note": "지문 문장이 깨져 있음(각주 내용이 본문 문장 중간에 섞여, 참고 답변 문장의 주어·서술어가 맞지 않음). 지문 그대로 판정"
+  },
+  {
+   "group": "V089",
+   "rows": [
+    "train:60708",
+    "train:60709"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "비용추계서 제출 여부를 고려해 분석",
+     "evidence": [
+      [
+       35,
+       52
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V090",
+   "rows": [
+    "train:38146",
+    "train:38147"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "협의 요청 시 협의의 이유를 제출",
+     "evidence": [
+      [
+       636,
+       660
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "GATT 제22조의 협의 절차",
+     "evidence": [
+      [
+       497,
+       509
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V091",
+   "rows": [
+    "train:28370",
+    "train:28371"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "변인을 통제해 실증 분석",
+     "evidence": [
+      [
+       153,
+       191
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V092",
+   "rows": [
+    "train:33598",
+    "train:33599"
+   ],
+   "criteria": [
+    1,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "환급 단말기 설치, 특화 거리 기반 정비, 상인 서비스 교육",
+     "evidence": [
+      [
+       144,
+       196
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 제언",
+     "evidence": [
+      [
+       197,
+       217
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V093",
+   "rows": [
+    "train:30730",
+    "train:30731"
+   ],
+   "criteria": [
+    1,
+    2
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "2008년 노동패널자료를 활용",
+     "evidence": [
+      [
+       359,
+       375
+      ]
+     ]
+    },
+    {
+     "criterion": 2,
+     "content": "김용진 외(2013)의 연구",
+     "evidence": [
+      [
+       346,
+       358
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V094",
+   "rows": [
+    "test:9116",
+    "test:9117"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "국토교통부가 2006년부터 발표하는 주택실거래가로 산정",
+     "evidence": [
+      [
+       40,
+       71
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V095",
+   "rows": [
+    "train:14544",
+    "train:14545"
+   ],
+   "criteria": [
+    1,
+    3,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "광고선전비 확대, 전략적 지점 개설 등",
+     "evidence": [
+      [
+       197,
+       218
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "경영정상화 이행약정(MOU)에서 판매관리비용률 지표를 삭제할 경우",
+     "evidence": [
+      [
+       186,
+       197
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "확정된 효과가 아니라 기대",
+     "evidence": [
+      [
+       223,
+       248
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V096",
+   "rows": [
+    "train:18698",
+    "train:18699"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "외환위기 이후 작성된 한국노동패널조사 자료를 이용",
+     "evidence": [
+      [
+       305,
+       386
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "오래전에 조사된 자료(대우패널)를 쓴 기존연구와 달리",
+     "evidence": [
+      [
+       270,
+       296
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V097",
+   "rows": [
+    "train:172",
+    "train:173"
+   ],
+   "criteria": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "응급실 근무의사를 우선적으로 강화",
+     "evidence": [
+      [
+       305,
+       323
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "전문의 확충에는 많은 시간과 비용이 들기 때문",
+     "evidence": [
+      [
+       262,
+       303
+      ]
+     ]
+    },
+    {
+     "criterion": 4,
+     "content": "응급실 전담의사 1명 이상이 24시간 상주하는 수준",
+     "evidence": [
+      [
+       377,
+       414
+      ]
+     ]
+    },
+    {
+     "criterion": 5,
+     "content": "시행된 조치가 아니라 제언",
+     "evidence": [
+      [
+       355,
+       369
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V098",
+   "rows": [
+    "train:59234",
+    "train:59235"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "‘장래대리권(Vorsorgevollmacht)’ 제도를 활용",
+     "evidence": [
+      [
+       64,
+       96
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "우리나라 임의후견과 유사한 제도",
+     "evidence": [
+      [
+       48,
+       63
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V099",
+   "rows": [
+    "test:1896",
+    "test:1897"
+   ],
+   "criteria": [
+    1,
+    3
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "법이 허용한 합법적 기회를 활용해 해를 가함",
+     "evidence": [
+      [
+       136,
+       155
+      ]
+     ]
+    },
+    {
+     "criterion": 3,
+     "content": "조정 등에서 피해자를 대면하는 기회를 위협·통제에 이용",
+     "evidence": [
+      [
+       91,
+       128
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "group": "V100",
+   "rows": [
+    "train:36646",
+    "train:36647"
+   ],
+   "criteria": [
+    1
+   ],
+   "items": [
+    {
+     "criterion": 1,
+     "content": "바람직한 신문·조사 기법 지침서를 마련해 교육·평가",
+     "evidence": [
+      [
+       301,
+       359
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
