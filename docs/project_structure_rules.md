@@ -18,6 +18,7 @@
     - 2026-12-02: 분할 버전 코드(`d`) 추가. 05 실험부터 실행 ID에는 해당 실험이 사용하는 버전 코드만 넣도록 변경
     - 2026-12-02: 노트북 단계의 설정은 결과 파일에 기록하고, 반복 실행 단계에서 `configs/`로 옮기도록 규칙 추가
     - 2026-12-02: 실험 디렉토리에 `05_fine_tuning` 추가, 디렉토리 구조의 저장소 이름을 `llm-fine-tuning`으로 변경
+    - 2026-12-03: 05 실험의 노트북을 실험 폴더 바로 아래로 이동(results에는 실행 결과만 보관), data/를 원본 전용으로 변경
 
 ## 1. 디렉토리 구조
 
@@ -38,7 +39,7 @@ llm-fine-tuning/
 ├─ infra/                    # docker-compose.yaml(Qdrant, PostgreSQL)
 ├─ docs/                     # 일지, 결정 사항
 ├─ tests/
-├─ data/                     # 원본 압축 해제 데이터와 가공 데이터 (Git 제외)
+├─ data/                     # 원본 데이터 (Git 제외)
 ├─ .env.example
 ├─ .python-version           # Python 버전 고정(uv)
 ├─ pyproject.toml            # 패키지 목록(uv)
@@ -128,10 +129,11 @@ experiments/
 │           ├─ report.yaml             # 보고서(목적·예측·결론), baseline 확정 시 작성
 │           └─ invalid/                # 무효 결과와 사유(README.md)
 └─ 05_fine_tuning/
+    ├─ eda_finance_legal.ipynb       # 데이터 탐색
+    ├─ split_finance_legal.ipynb     # 문서 단위 분할
     └─ results/
         └─ finance_legal/
-            ├─ eda_finance_legal.ipynb   # 데이터 탐색
-            └─ {실행 ID}_{내용}.json      # 분할 등 실험 결과
+            └─ {실행 ID}_{내용}.json  # 분할·분류표 등 실행 결과
 
 configs/
 ├─ datasets.yaml             # 데이터셋별 ZIP 위치와 기대 PDF 수
