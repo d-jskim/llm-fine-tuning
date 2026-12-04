@@ -8,7 +8,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
 load_dotenv(ROOT / ".env", override=True)
@@ -29,8 +29,8 @@ RESULTS_DIR = (
     ROOT
     / "experiments"
     / "04_retrieval"
-    / "results"
     / DATASET
+    / "results"
 )
 
 MODES = ("naive", "hybrid", "rerank")

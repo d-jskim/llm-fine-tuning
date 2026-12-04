@@ -5,7 +5,7 @@ paths:
   documents: data/raw/{dataset}/documents
   evaluation: data/raw/{dataset}/evaluation
   chunks: data/processed/{dataset}/{chunk_version}
-  results: experiments/02_chunking/results/{dataset}
+  results: experiments/02_chunking/{dataset}/results
 
 evaluation_files:
   - development.json  # 설정 조정은 개발 질문만 사용

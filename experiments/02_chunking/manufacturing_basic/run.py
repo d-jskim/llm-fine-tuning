@@ -15,7 +15,7 @@ import yaml
 from huggingface_hub import try_to_load_from_cache
 from qdrant_client import QdrantClient
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))  # backend·evaluation 모듈을 불러오기 위해 저장소 루트를 경로에 추가
 
 from backend.core.cost import CostRecorder

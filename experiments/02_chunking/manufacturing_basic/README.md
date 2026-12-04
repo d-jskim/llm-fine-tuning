@@ -58,8 +58,8 @@ c1·c2·c3의 검색 품질을 비교하여, 다음 단계(검색 방식 비교)
 ## 5. 실행
 
 - **사전 조건**: Qdrant 실행(`docker compose -f infra/docker-compose.yaml up -d`), 데이터 준비(`scripts/prepare_dataset.py`)
-- **실행**: 저장소 루트에서 `uv run python experiments/02_chunking/run.py`
-- **결과 파일**: `experiments/02_chunking/results/{dataset}/e02_{청킹}_{임베딩}_p0_{검색}_{시각}_retrieval.json`
+- **실행**: 저장소 루트에서 `uv run python experiments/02_chunking/manufacturing_basic/run.py`
+- **결과 파일**: `experiments/02_chunking/{dataset}/results/e02_{청킹}_{임베딩}_p0_{검색}_{시각}_retrieval.json`
 
 ## 6. 결과
 
@@ -74,7 +74,7 @@ c1·c2·c3의 검색 품질을 비교하여, 다음 단계(검색 방식 비교)
 | 임베딩·색인 시간 | GPU 기준 | 5.9초 | 7.6초 | 7.7초 |
 | 질문당 검색 시간 | exact 기준 | 0.013초 | 0.016초 | 0.013초 |
 
-- 결과 파일: `results/manufacturing_basic/e02_{c1,c2,c3}_m1_p0_r1_20261110_1926_retrieval.json`
+- 결과 파일: `manufacturing_basic/results/e02_{c1,c2,c3}_m1_p0_r1_20261110_1926_retrieval.json`
 - 근사 검색(ANN)은 30개 질문 모두 exact와 같은 순위를 냈고, 약 2배 빠름(0.008초).
 
 ### 예측과 다른 점

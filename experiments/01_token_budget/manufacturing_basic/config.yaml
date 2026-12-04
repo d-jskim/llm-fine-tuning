@@ -4,7 +4,7 @@ datasets: [manufacturing_basic, manufacturing_intermediate, manufacturing_advanc
 paths:
   documents: data/raw/{dataset}/documents
   evaluation: data/raw/{dataset}/evaluation
-  results: experiments/01_token_budget/results/{dataset}
+  results: experiments/01_token_budget/{dataset}/results
 
 evaluation_files:
   - development.json  # 설정 조정은 개발 질문만 사용

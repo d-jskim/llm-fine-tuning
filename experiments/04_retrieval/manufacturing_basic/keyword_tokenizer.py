@@ -7,7 +7,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))  # backend·evaluation 모듈을 불러오기 위해 저장소 루트를 경로에 추가
 
 from backend.core.token_counter import TiktokenCounter
@@ -47,7 +47,7 @@ def main() -> None:
               f"근거 문장 {metrics['quote_recall_at_k']}, 평균 k {metrics['mean_k']}, "
               f"색인 {metrics['index_build_seconds']}초")
 
-    results_dir = ROOT / "experiments" / "04_retrieval" / "results" / DATASET
+    results_dir = ROOT / "experiments" / "04_retrieval" / DATASET / "results"
     results_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M")
     result = {

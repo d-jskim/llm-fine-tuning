@@ -16,7 +16,7 @@ BM25는 질문과 문서에 같은 단어가 있는지로 점수를 매김. 한�
 | kiwi | 형태소 분석기 Kiwi(`kiwipiepy`)로 나눈 뒤 명사·동사·형용사·외국어·숫자 등 내용어만 남김. 모델명·코드(예: `CV-20`)는 한 단어로 유지함 |
 
 - **고정 조건**: `manufacturing_basic`, 청킹 c1, 질문 `development.json` 30개(평가 대상 29개), BM25 단독 검색, 후보 20개, 문맥 토큰 한도 1,582토큰
-- **지표**: Hit@k, Recall@k(문서 단위), 근거 문장 포함률, 평균 k, 색인 생성 시간. 정의는 청킹 실험(`experiments/02_chunking/README.md`)과 같음.
+- **지표**: Hit@k, Recall@k(문서 단위), 근거 문장 포함률, 평균 k, 색인 생성 시간. 정의는 청킹 실험(`experiments/02_chunking/manufacturing_basic/README.md`)과 같음.
 - **예측**: 조사를 떼어 내는 kiwi가 whitespace보다 높을 것임.
 
 ### 1.3 결과
@@ -26,7 +26,7 @@ BM25는 질문과 문서에 같은 단어가 있는지로 점수를 매김. 한�
 | whitespace | **0.724** | **0.552** | **0.310** | 2.10 | 0.02초 |
 | kiwi | 0.517 | 0.397 | 0.190 | 2.07 | 3.94초 |
 
-- 결과 파일: `results/manufacturing_basic/keyword_tokenizer_20261111_0516.json`
+- 결과 파일: `manufacturing_basic/results/keyword_tokenizer_20261111_0516.json`
 - 참고: 같은 조건의 의미 검색(r1, 청킹 실험 c1)은 Hit@k 0.759임. whitespace BM25 단독도 이에 가까운 수준임.
 
 ### 1.4 분석: 예측과 반대로 나온 원인
@@ -53,6 +53,6 @@ BM25는 질문과 문서에 같은 단어가 있는지로 점수를 매김. 한�
 ### 1.6 실행
 
     cd C:\Users\dunic\Documents\KANT_Portfolio\KANT_RAG_project\manufacturing-doc-rag
-    uv run python experiments/04_retrieval/keyword_tokenizer.py
+    uv run python experiments/04_retrieval/manufacturing_basic/keyword_tokenizer.py
 
 ## 2. 본 실험: 세 검색 방식 비교 (예정)

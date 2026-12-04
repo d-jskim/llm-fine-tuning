@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))  # backend 모듈을 불러오기 위해 저장소 루트를 경로에 추가
 
 from backend.core.token_counter import HuggingFaceCounter, TiktokenCounter

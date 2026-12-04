@@ -27,10 +27,10 @@
 ## 4. 실행
 
 - **사전 조건**: 데이터 준비(`scripts/prepare_dataset.py`)
-- **실행**: 저장소 루트에서 `uv run python experiments/01_token_budget/run.py`
+- **실행**: 저장소 루트에서 `uv run python experiments/01_token_budget/manufacturing_basic/run.py`
     - 설정의 `datasets`를 차례로 실행하며, `--dataset`으로 하나만 실행할 수 있음.
-- **결과 파일**: `experiments/01_token_budget/results/{dataset}/e01_c0_p0_r0_{시각}_token_budget.json`
-- **보고서**: baseline이 확정된 데이터셋만 `results/{dataset}/report.yaml`을 작성하며, 보고서 화면에 표시됨.
+- **결과 파일**: `experiments/01_token_budget/{dataset}/results/e01_c0_p0_r0_{시각}_token_budget.json`
+- **보고서**: baseline이 확정된 데이터셋만 `{dataset}/results/report.yaml`을 작성하며, 보고서 화면에 표시됨.
 
 ## 5. 결과
 
@@ -73,4 +73,4 @@
 
 ## 7. 무효 결과
 
-`results/manufacturing_basic/invalid/README.md`에 사유와 함께 보관함(평가 질문 혼입, 결과 항목 이름 규칙 불일치, 생성 토크나이저 근사 여부 기록 오류).
+`manufacturing_basic/results/invalid/README.md`에 사유와 함께 보관함(평가 질문 혼입, 결과 항목 이름 규칙 불일치, 생성 토크나이저 근사 여부 기록 오류).
