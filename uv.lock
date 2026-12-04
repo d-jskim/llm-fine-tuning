@@ -1620,8 +1620,10 @@ eda = [
     { name = "datasets" },
     { name = "ipykernel" },
     { name = "jinja2" },
+    { name = "kiwipiepy" },
     { name = "pandas" },
     { name = "python-dotenv" },
+    { name = "rank-bm25" },
     { name = "transformers" },
 ]
 
@@ -1655,8 +1657,10 @@ eda = [
     { name = "datasets" },
     { name = "ipykernel" },
     { name = "jinja2" },
+    { name = "kiwipiepy", specifier = ">=0.24.1" },
     { name = "pandas" },
     { name = "python-dotenv" },
+    { name = "rank-bm25", specifier = ">=0.2.2" },
     { name = "transformers" },
 ]
 

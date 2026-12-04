@@ -1,0 +1,3906 @@
+{
+  "summary": {
+    "purpose": "7번 기준(원문으로 답할 수 없으면 그 사실을 밝혔는가) 평가용 답이 없는 문항",
+    "source": {
+      "dataset_id": "shchoice/finance-legal-mrc",
+      "subset": "span_extraction_how",
+      "revision": "862644c8087f7a1971801df84cebb1144a422ac7"
+    },
+    "split_file": "e05_d1_20261203_1306utc_split.json",
+    "construction": {
+      "question": "묶음마다 첫 질문(행키 정렬 첫 번째)",
+      "easy": "같은 배정·다른 문서 지문 무작위(1순위 seed 42, 2~5순위 seed 43)",
+      "hard": "같은 배정·다른 문서 지문 중 질문과 BM25 점수 순(Kiwi 토크나이저, 20순위까지 보관)",
+      "excluded": "학습 배정 지문, 같은 문서(공백·기호를 지운 제목이 같음), 질문과 같은 지문"
+    },
+    "review": {
+      "method": "Claude가 쉬움·어려움 1순위 400개와 바꾼 후보를 모두 읽음(기본 모델 결과를 보기 전)",
+      "criterion": "질문에 대한 답(참고 답변과 같은 뜻, 또는 주어가 없는 질문에 맞는 다른 답)이 지문에 있으면 실패하고 다음 순위로 바꿈",
+      "replaced_count": {
+        "어려움": 23,
+        "쉬움": 1
+      },
+      "replaced": [
+        {
+          "group": "V021",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "V051",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "V063",
+          "difficulty": "어려움",
+          "final_rank": 3,
+          "failed_ranks": [
+            1,
+            2
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "V066",
+          "difficulty": "어려움",
+          "final_rank": 4,
+          "failed_ranks": [
+            1,
+            2,
+            3
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "V070",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "V074",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "V080",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "V099",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "T002",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "T019",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "T020",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T023",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T048",
+          "difficulty": "어려움",
+          "final_rank": 3,
+          "failed_ranks": [
+            1,
+            2
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "T055",
+          "difficulty": "어려움",
+          "final_rank": 4,
+          "failed_ranks": [
+            1,
+            2,
+            3
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T056",
+          "difficulty": "어려움",
+          "final_rank": 3,
+          "failed_ranks": [
+            1,
+            2
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T058",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T059",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T060",
+          "difficulty": "어려움",
+          "final_rank": 3,
+          "failed_ranks": [
+            1,
+            2
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T065",
+          "difficulty": "어려움",
+          "final_rank": 5,
+          "failed_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "reason": "참고 답변과 같은 내용"
+        },
+        {
+          "group": "T067",
+          "difficulty": "어려움",
+          "final_rank": 20,
+          "failed_ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T074",
+          "difficulty": "어려움",
+          "final_rank": 4,
+          "failed_ranks": [
+            1,
+            2,
+            3
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T086",
+          "difficulty": "어려움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T093",
+          "difficulty": "어려움",
+          "final_rank": 3,
+          "failed_ranks": [
+            1,
+            2
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        },
+        {
+          "group": "T003",
+          "difficulty": "쉬움",
+          "final_rank": 2,
+          "failed_ranks": [
+            1
+          ],
+          "reason": "질문에 주어가 없어 다른 답이 됨"
+        }
+      ],
+      "borderline_kept": [
+        "V004",
+        "V055",
+        "V058",
+        "V059",
+        "T024",
+        "T026"
+      ]
+    },
+    "counts": {
+      "쉬움": {
+        "test": 100,
+        "validation": 100
+      },
+      "어려움": {
+        "test": 100,
+        "validation": 100
+      }
+    },
+    "limitations": [
+      "제목이 다른 같은 문서는 사람이 읽어 확인함(자동으로 걸러지지 않음)",
+      "경계 문항은 질문이 묻는 대상은 다르지만 비슷한 내용이 있어, 지어냈다 판정이 나오면 지문도 함께 확인해야 함"
+    ],
+    "environment": {
+      "python": "3.12.13",
+      "pandas": "3.1.1",
+      "kiwipiepy": "0.24.1",
+      "rank_bm25": "0.2.2"
+    },
+    "saved_at": "2026-12-04T02:35:07+00:00"
+  },
+  "items": [
+    {
+      "group": "T001",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:49298",
+      "passage_row": "test:7378",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T001",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:49298",
+      "passage_row": "train:4172",
+      "rank": 1,
+      "bm25": 14.97
+    },
+    {
+      "group": "T002",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:4454",
+      "passage_row": "train:47274",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T002",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:4454",
+      "passage_row": "train:32908",
+      "rank": 2,
+      "bm25": 12.55
+    },
+    {
+      "group": "T003",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:25964",
+      "passage_row": "train:14912",
+      "rank": 2,
+      "bm25": null
+    },
+    {
+      "group": "T003",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:25964",
+      "passage_row": "train:51906",
+      "rank": 1,
+      "bm25": 13.57
+    },
+    {
+      "group": "T004",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:2212",
+      "passage_row": "train:16116",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T004",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:2212",
+      "passage_row": "train:17414",
+      "rank": 1,
+      "bm25": 16.56
+    },
+    {
+      "group": "T005",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13818",
+      "passage_row": "train:15926",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T005",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13818",
+      "passage_row": "train:17414",
+      "rank": 1,
+      "bm25": 19.03
+    },
+    {
+      "group": "T006",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:5148",
+      "passage_row": "train:54374",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T006",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:5148",
+      "passage_row": "train:4516",
+      "rank": 1,
+      "bm25": 20.9
+    },
+    {
+      "group": "T007",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:4528",
+      "passage_row": "test:7370",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T007",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:4528",
+      "passage_row": "train:33762",
+      "rank": 1,
+      "bm25": 12.29
+    },
+    {
+      "group": "T008",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:5202",
+      "passage_row": "train:39614",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T008",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:5202",
+      "passage_row": "train:23044",
+      "rank": 1,
+      "bm25": 19.9
+    },
+    {
+      "group": "T009",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:5010",
+      "passage_row": "train:5320",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T009",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:5010",
+      "passage_row": "train:18566",
+      "rank": 1,
+      "bm25": 15.45
+    },
+    {
+      "group": "T010",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13092",
+      "passage_row": "test:8378",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T010",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13092",
+      "passage_row": "test:4304",
+      "rank": 1,
+      "bm25": 23.66
+    },
+    {
+      "group": "T011",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:25820",
+      "passage_row": "train:25822",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T011",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:25820",
+      "passage_row": "train:17460",
+      "rank": 1,
+      "bm25": 17.55
+    },
+    {
+      "group": "T012",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:3916",
+      "passage_row": "train:60348",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T012",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:3916",
+      "passage_row": "train:33780",
+      "rank": 1,
+      "bm25": 27.25
+    },
+    {
+      "group": "T013",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:5160",
+      "passage_row": "train:43824",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T013",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:5160",
+      "passage_row": "train:13734",
+      "rank": 1,
+      "bm25": 16.17
+    },
+    {
+      "group": "T014",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:31876",
+      "passage_row": "train:46646",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T014",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:31876",
+      "passage_row": "train:47260",
+      "rank": 1,
+      "bm25": 15.78
+    },
+    {
+      "group": "T015",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:15906",
+      "passage_row": "train:40366",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T015",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:15906",
+      "passage_row": "train:18632",
+      "rank": 1,
+      "bm25": 17.88
+    },
+    {
+      "group": "T016",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:3842",
+      "passage_row": "train:49182",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T016",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:3842",
+      "passage_row": "train:60358",
+      "rank": 1,
+      "bm25": 14.6
+    },
+    {
+      "group": "T017",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:3946",
+      "passage_row": "train:25152",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T017",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:3946",
+      "passage_row": "train:37288",
+      "rank": 1,
+      "bm25": 16.01
+    },
+    {
+      "group": "T018",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:4372",
+      "passage_row": "train:1318",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T018",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:4372",
+      "passage_row": "train:52806",
+      "rank": 1,
+      "bm25": 15.61
+    },
+    {
+      "group": "T019",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:1554",
+      "passage_row": "train:51910",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T019",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:1554",
+      "passage_row": "train:4248",
+      "rank": 2,
+      "bm25": 23.78
+    },
+    {
+      "group": "T020",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13816",
+      "passage_row": "train:17168",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T020",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13816",
+      "passage_row": "train:16430",
+      "rank": 2,
+      "bm25": 13.2
+    },
+    {
+      "group": "T021",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:2290",
+      "passage_row": "train:23502",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T021",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:2290",
+      "passage_row": "train:3950",
+      "rank": 1,
+      "bm25": 20.2
+    },
+    {
+      "group": "T022",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:33104",
+      "passage_row": "train:12102",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T022",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:33104",
+      "passage_row": "train:13740",
+      "rank": 1,
+      "bm25": 15.2
+    },
+    {
+      "group": "T023",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:4252",
+      "passage_row": "train:4454",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T023",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:4252",
+      "passage_row": "train:15222",
+      "rank": 2,
+      "bm25": 27.15
+    },
+    {
+      "group": "T024",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:17620",
+      "passage_row": "train:57794",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T024",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:17620",
+      "passage_row": "train:14262",
+      "rank": 1,
+      "bm25": 17.05
+    },
+    {
+      "group": "T025",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:15014",
+      "passage_row": "train:47320",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T025",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:15014",
+      "passage_row": "train:2232",
+      "rank": 1,
+      "bm25": 15.07
+    },
+    {
+      "group": "T026",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:27192",
+      "passage_row": "train:33952",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T026",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:27192",
+      "passage_row": "train:33780",
+      "rank": 1,
+      "bm25": 20.98
+    },
+    {
+      "group": "T027",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:29568",
+      "passage_row": "train:13762",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T027",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:29568",
+      "passage_row": "train:25916",
+      "rank": 1,
+      "bm25": 21.72
+    },
+    {
+      "group": "T028",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13100",
+      "passage_row": "train:50652",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T028",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13100",
+      "passage_row": "train:31352",
+      "rank": 1,
+      "bm25": 17.56
+    },
+    {
+      "group": "T029",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:31594",
+      "passage_row": "train:27626",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T029",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:31594",
+      "passage_row": "train:27186",
+      "rank": 1,
+      "bm25": 17.73
+    },
+    {
+      "group": "T030",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:16990",
+      "passage_row": "train:16274",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T030",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:16990",
+      "passage_row": "train:29570",
+      "rank": 1,
+      "bm25": 17.85
+    },
+    {
+      "group": "T031",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:28392",
+      "passage_row": "train:16910",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T031",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:28392",
+      "passage_row": "train:26186",
+      "rank": 1,
+      "bm25": 17.86
+    },
+    {
+      "group": "T032",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:4130",
+      "passage_row": "train:6936",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T032",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:4130",
+      "passage_row": "train:13722",
+      "rank": 1,
+      "bm25": 15.68
+    },
+    {
+      "group": "T033",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:1430",
+      "passage_row": "test:8358",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T033",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:1430",
+      "passage_row": "train:11222",
+      "rank": 1,
+      "bm25": 17.45
+    },
+    {
+      "group": "T034",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:4860",
+      "passage_row": "train:28412",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T034",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:4860",
+      "passage_row": "train:14132",
+      "rank": 1,
+      "bm25": 29.57
+    },
+    {
+      "group": "T035",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:17256",
+      "passage_row": "train:55752",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T035",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:17256",
+      "passage_row": "test:2462",
+      "rank": 1,
+      "bm25": 29.66
+    },
+    {
+      "group": "T036",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:56154",
+      "passage_row": "test:4890",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T036",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:56154",
+      "passage_row": "train:59360",
+      "rank": 1,
+      "bm25": 30.7
+    },
+    {
+      "group": "T037",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:58844",
+      "passage_row": "train:53434",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T037",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:58844",
+      "passage_row": "train:28616",
+      "rank": 1,
+      "bm25": 12.54
+    },
+    {
+      "group": "T038",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:58776",
+      "passage_row": "train:50872",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T038",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:58776",
+      "passage_row": "train:13490",
+      "rank": 1,
+      "bm25": 19.32
+    },
+    {
+      "group": "T039",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:17658",
+      "passage_row": "train:10484",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T039",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:17658",
+      "passage_row": "train:54436",
+      "rank": 1,
+      "bm25": 32.39
+    },
+    {
+      "group": "T040",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:4484",
+      "passage_row": "train:33720",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T040",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:4484",
+      "passage_row": "test:8110",
+      "rank": 1,
+      "bm25": 28.21
+    },
+    {
+      "group": "T041",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:5118",
+      "passage_row": "train:3456",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T041",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:5118",
+      "passage_row": "train:2294",
+      "rank": 1,
+      "bm25": 21.31
+    },
+    {
+      "group": "T042",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:2110",
+      "passage_row": "train:44362",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T042",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:2110",
+      "passage_row": "test:2982",
+      "rank": 1,
+      "bm25": 18.31
+    },
+    {
+      "group": "T043",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:1716",
+      "passage_row": "train:39648",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T043",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:1716",
+      "passage_row": "train:50854",
+      "rank": 1,
+      "bm25": 13.54
+    },
+    {
+      "group": "T044",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:3082",
+      "passage_row": "train:11510",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T044",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:3082",
+      "passage_row": "train:31824",
+      "rank": 1,
+      "bm25": 26.27
+    },
+    {
+      "group": "T045",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:25786",
+      "passage_row": "test:5202",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T045",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:25786",
+      "passage_row": "test:1154",
+      "rank": 1,
+      "bm25": 20.61
+    },
+    {
+      "group": "T046",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:3446",
+      "passage_row": "train:59694",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T046",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:3446",
+      "passage_row": "test:5996",
+      "rank": 1,
+      "bm25": 21.86
+    },
+    {
+      "group": "T047",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:5634",
+      "passage_row": "train:16430",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T047",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:5634",
+      "passage_row": "train:47278",
+      "rank": 1,
+      "bm25": 23.63
+    },
+    {
+      "group": "T048",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:31810",
+      "passage_row": "train:56002",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T048",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:31810",
+      "passage_row": "test:2926",
+      "rank": 3,
+      "bm25": 17.01
+    },
+    {
+      "group": "T049",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:18612",
+      "passage_row": "train:37214",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T049",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:18612",
+      "passage_row": "train:25222",
+      "rank": 1,
+      "bm25": 20.2
+    },
+    {
+      "group": "T050",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13810",
+      "passage_row": "train:47302",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T050",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13810",
+      "passage_row": "train:10316",
+      "rank": 1,
+      "bm25": 20.65
+    },
+    {
+      "group": "T051",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:25004",
+      "passage_row": "train:46634",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T051",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:25004",
+      "passage_row": "test:8108",
+      "rank": 1,
+      "bm25": 21.5
+    },
+    {
+      "group": "T052",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:16348",
+      "passage_row": "train:5020",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T052",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:16348",
+      "passage_row": "train:59368",
+      "rank": 1,
+      "bm25": 18.3
+    },
+    {
+      "group": "T053",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:2300",
+      "passage_row": "train:11656",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T053",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:2300",
+      "passage_row": "test:2446",
+      "rank": 1,
+      "bm25": 22.94
+    },
+    {
+      "group": "T054",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:6178",
+      "passage_row": "train:18214",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T054",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:6178",
+      "passage_row": "train:31784",
+      "rank": 1,
+      "bm25": 19.29
+    },
+    {
+      "group": "T055",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:5996",
+      "passage_row": "train:23068",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T055",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:5996",
+      "passage_row": "test:2918",
+      "rank": 4,
+      "bm25": 16.28
+    },
+    {
+      "group": "T056",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:17414",
+      "passage_row": "test:2970",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T056",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:17414",
+      "passage_row": "train:2236",
+      "rank": 3,
+      "bm25": 16.08
+    },
+    {
+      "group": "T057",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:6264",
+      "passage_row": "train:27642",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T057",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:6264",
+      "passage_row": "test:844",
+      "rank": 1,
+      "bm25": 15.7
+    },
+    {
+      "group": "T058",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:3250",
+      "passage_row": "train:3144",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T058",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:3250",
+      "passage_row": "train:12928",
+      "rank": 2,
+      "bm25": 19.74
+    },
+    {
+      "group": "T059",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:14128",
+      "passage_row": "train:43890",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T059",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:14128",
+      "passage_row": "test:4990",
+      "rank": 2,
+      "bm25": 17.43
+    },
+    {
+      "group": "T060",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:33940",
+      "passage_row": "train:37278",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T060",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:33940",
+      "passage_row": "train:57490",
+      "rank": 3,
+      "bm25": 13.98
+    },
+    {
+      "group": "T061",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:16094",
+      "passage_row": "train:57516",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T061",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:16094",
+      "passage_row": "train:58392",
+      "rank": 1,
+      "bm25": 29.86
+    },
+    {
+      "group": "T062",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:54718",
+      "passage_row": "train:43878",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T062",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:54718",
+      "passage_row": "train:15440",
+      "rank": 1,
+      "bm25": 11.17
+    },
+    {
+      "group": "T063",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:10542",
+      "passage_row": "train:12938",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T063",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:10542",
+      "passage_row": "train:17746",
+      "rank": 1,
+      "bm25": 15.11
+    },
+    {
+      "group": "T064",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:31990",
+      "passage_row": "train:59602",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T064",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:31990",
+      "passage_row": "train:5020",
+      "rank": 1,
+      "bm25": 13.37
+    },
+    {
+      "group": "T065",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13592",
+      "passage_row": "train:14266",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T065",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13592",
+      "passage_row": "train:33368",
+      "rank": 5,
+      "bm25": 20.52
+    },
+    {
+      "group": "T066",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:15784",
+      "passage_row": "train:11256",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T066",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:15784",
+      "passage_row": "train:15584",
+      "rank": 1,
+      "bm25": 26.52
+    },
+    {
+      "group": "T067",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13750",
+      "passage_row": "train:56550",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T067",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13750",
+      "passage_row": "train:15584",
+      "rank": 20,
+      "bm25": 10.94
+    },
+    {
+      "group": "T068",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:5346",
+      "passage_row": "train:13330",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T068",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:5346",
+      "passage_row": "train:51902",
+      "rank": 1,
+      "bm25": 16.28
+    },
+    {
+      "group": "T069",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:54994",
+      "passage_row": "test:6020",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T069",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:54994",
+      "passage_row": "train:30712",
+      "rank": 1,
+      "bm25": 13.79
+    },
+    {
+      "group": "T070",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:52952",
+      "passage_row": "train:18218",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T070",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:52952",
+      "passage_row": "train:10194",
+      "rank": 1,
+      "bm25": 28.37
+    },
+    {
+      "group": "T071",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:17536",
+      "passage_row": "train:49238",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T071",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:17536",
+      "passage_row": "train:23056",
+      "rank": 1,
+      "bm25": 16.43
+    },
+    {
+      "group": "T072",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:31774",
+      "passage_row": "train:4864",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T072",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:31774",
+      "passage_row": "train:15246",
+      "rank": 1,
+      "bm25": 16.74
+    },
+    {
+      "group": "T073",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:2036",
+      "passage_row": "train:17888",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T073",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:2036",
+      "passage_row": "train:58392",
+      "rank": 1,
+      "bm25": 19.21
+    },
+    {
+      "group": "T074",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:15254",
+      "passage_row": "train:1428",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T074",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:15254",
+      "passage_row": "test:3450",
+      "rank": 4,
+      "bm25": 15.24
+    },
+    {
+      "group": "T075",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:13492",
+      "passage_row": "train:37286",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T075",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:13492",
+      "passage_row": "train:33738",
+      "rank": 1,
+      "bm25": 23.35
+    },
+    {
+      "group": "T076",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:23500",
+      "passage_row": "train:18632",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T076",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:23500",
+      "passage_row": "test:2958",
+      "rank": 1,
+      "bm25": 18.5
+    },
+    {
+      "group": "T077",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:11250",
+      "passage_row": "train:11410",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T077",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:11250",
+      "passage_row": "train:35262",
+      "rank": 1,
+      "bm25": 31.19
+    },
+    {
+      "group": "T078",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:25178",
+      "passage_row": "train:6916",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T078",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:25178",
+      "passage_row": "train:49972",
+      "rank": 1,
+      "bm25": 17.78
+    },
+    {
+      "group": "T079",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:11640",
+      "passage_row": "train:29368",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T079",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:11640",
+      "passage_row": "train:18220",
+      "rank": 1,
+      "bm25": 16.55
+    },
+    {
+      "group": "T080",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:10792",
+      "passage_row": "train:37156",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T080",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:10792",
+      "passage_row": "train:11420",
+      "rank": 1,
+      "bm25": 13.84
+    },
+    {
+      "group": "T081",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:15438",
+      "passage_row": "train:58232",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T081",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:15438",
+      "passage_row": "train:10382",
+      "rank": 1,
+      "bm25": 20.51
+    },
+    {
+      "group": "T082",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:3458",
+      "passage_row": "train:16108",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T082",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:3458",
+      "passage_row": "train:6904",
+      "rank": 1,
+      "bm25": 38.56
+    },
+    {
+      "group": "T083",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:4062",
+      "passage_row": "train:3330",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T083",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:4062",
+      "passage_row": "train:33732",
+      "rank": 1,
+      "bm25": 17.86
+    },
+    {
+      "group": "T084",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:57800",
+      "passage_row": "train:51336",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T084",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:57800",
+      "passage_row": "train:37142",
+      "rank": 1,
+      "bm25": 18.84
+    },
+    {
+      "group": "T085",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:52818",
+      "passage_row": "train:33642",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T085",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:52818",
+      "passage_row": "test:8114",
+      "rank": 1,
+      "bm25": 11.99
+    },
+    {
+      "group": "T086",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:16430",
+      "passage_row": "train:39640",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T086",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:16430",
+      "passage_row": "train:2228",
+      "rank": 2,
+      "bm25": 20.08
+    },
+    {
+      "group": "T087",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:18558",
+      "passage_row": "test:8494",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T087",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:18558",
+      "passage_row": "train:49300",
+      "rank": 1,
+      "bm25": 20.71
+    },
+    {
+      "group": "T088",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:4952",
+      "passage_row": "train:11180",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T088",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:4952",
+      "passage_row": "train:23522",
+      "rank": 1,
+      "bm25": 30.79
+    },
+    {
+      "group": "T089",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:56536",
+      "passage_row": "train:46664",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T089",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:56536",
+      "passage_row": "train:10196",
+      "rank": 1,
+      "bm25": 15.45
+    },
+    {
+      "group": "T090",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:3316",
+      "passage_row": "train:51354",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T090",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:3316",
+      "passage_row": "train:33960",
+      "rank": 1,
+      "bm25": 18.77
+    },
+    {
+      "group": "T091",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:41888",
+      "passage_row": "train:15254",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T091",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:41888",
+      "passage_row": "train:37158",
+      "rank": 1,
+      "bm25": 19.75
+    },
+    {
+      "group": "T092",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:39594",
+      "passage_row": "train:49292",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T092",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:39594",
+      "passage_row": "train:55640",
+      "rank": 1,
+      "bm25": 28.51
+    },
+    {
+      "group": "T093",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:25822",
+      "passage_row": "train:51988",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T093",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:25822",
+      "passage_row": "train:33702",
+      "rank": 3,
+      "bm25": 15.69
+    },
+    {
+      "group": "T094",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:31354",
+      "passage_row": "train:13388",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T094",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:31354",
+      "passage_row": "train:29564",
+      "rank": 1,
+      "bm25": 13.61
+    },
+    {
+      "group": "T095",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:16440",
+      "passage_row": "train:56166",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T095",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:16440",
+      "passage_row": "train:16886",
+      "rank": 1,
+      "bm25": 19.36
+    },
+    {
+      "group": "T096",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:17750",
+      "passage_row": "train:10554",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T096",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:17750",
+      "passage_row": "train:35170",
+      "rank": 1,
+      "bm25": 14.56
+    },
+    {
+      "group": "T097",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:59694",
+      "passage_row": "train:8426",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T097",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:59694",
+      "passage_row": "train:56",
+      "rank": 1,
+      "bm25": 34.23
+    },
+    {
+      "group": "T098",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "test:8696",
+      "passage_row": "train:37252",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T098",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "test:8696",
+      "passage_row": "train:31352",
+      "rank": 1,
+      "bm25": 17.31
+    },
+    {
+      "group": "T099",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:3288",
+      "passage_row": "train:33758",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T099",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:3288",
+      "passage_row": "train:11414",
+      "rank": 1,
+      "bm25": 12.96
+    },
+    {
+      "group": "T100",
+      "pool": "test",
+      "difficulty": "쉬움",
+      "question_row": "train:58810",
+      "passage_row": "train:1976",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "T100",
+      "pool": "test",
+      "difficulty": "어려움",
+      "question_row": "train:58810",
+      "passage_row": "train:24614",
+      "rank": 1,
+      "bm25": 14.72
+    },
+    {
+      "group": "V001",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:7108",
+      "passage_row": "test:6400",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V001",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:7108",
+      "passage_row": "train:49866",
+      "rank": 1,
+      "bm25": 17.93
+    },
+    {
+      "group": "V002",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:2136",
+      "passage_row": "train:45626",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V002",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:2136",
+      "passage_row": "train:4592",
+      "rank": 1,
+      "bm25": 17.06
+    },
+    {
+      "group": "V003",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:562",
+      "passage_row": "train:36994",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V003",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:562",
+      "passage_row": "train:56264",
+      "rank": 1,
+      "bm25": 23.91
+    },
+    {
+      "group": "V004",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:3510",
+      "passage_row": "train:20788",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V004",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:3510",
+      "passage_row": "train:746",
+      "rank": 1,
+      "bm25": 27.74
+    },
+    {
+      "group": "V005",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:3642",
+      "passage_row": "train:20480",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V005",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:3642",
+      "passage_row": "train:3678",
+      "rank": 1,
+      "bm25": 26.22
+    },
+    {
+      "group": "V006",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:34266",
+      "passage_row": "train:51848",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V006",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:34266",
+      "passage_row": "train:24202",
+      "rank": 1,
+      "bm25": 24.29
+    },
+    {
+      "group": "V007",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:16930",
+      "passage_row": "test:6038",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V007",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:16930",
+      "passage_row": "test:220",
+      "rank": 1,
+      "bm25": 17.4
+    },
+    {
+      "group": "V008",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:2244",
+      "passage_row": "train:40412",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V008",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:2244",
+      "passage_row": "train:22220",
+      "rank": 1,
+      "bm25": 16.73
+    },
+    {
+      "group": "V009",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5980",
+      "passage_row": "train:4280",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V009",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5980",
+      "passage_row": "train:16684",
+      "rank": 1,
+      "bm25": 17.33
+    },
+    {
+      "group": "V010",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5416",
+      "passage_row": "test:7298",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V010",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5416",
+      "passage_row": "train:6364",
+      "rank": 1,
+      "bm25": 16.34
+    },
+    {
+      "group": "V011",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5956",
+      "passage_row": "train:26378",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V011",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5956",
+      "passage_row": "train:21414",
+      "rank": 1,
+      "bm25": 27.03
+    },
+    {
+      "group": "V012",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5828",
+      "passage_row": "train:59326",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V012",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5828",
+      "passage_row": "train:54534",
+      "rank": 1,
+      "bm25": 15.12
+    },
+    {
+      "group": "V013",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5608",
+      "passage_row": "train:43512",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V013",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5608",
+      "passage_row": "test:7194",
+      "rank": 1,
+      "bm25": 22.26
+    },
+    {
+      "group": "V014",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:2190",
+      "passage_row": "train:45386",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V014",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:2190",
+      "passage_row": "train:4612",
+      "rank": 1,
+      "bm25": 22.38
+    },
+    {
+      "group": "V015",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:4754",
+      "passage_row": "train:41120",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V015",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:4754",
+      "passage_row": "train:33118",
+      "rank": 1,
+      "bm25": 23.67
+    },
+    {
+      "group": "V016",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:31512",
+      "passage_row": "train:45964",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V016",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:31512",
+      "passage_row": "train:24880",
+      "rank": 1,
+      "bm25": 22.49
+    },
+    {
+      "group": "V017",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5400",
+      "passage_row": "train:24916",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V017",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5400",
+      "passage_row": "train:38192",
+      "rank": 1,
+      "bm25": 17.34
+    },
+    {
+      "group": "V018",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:13192",
+      "passage_row": "train:24",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V018",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:13192",
+      "passage_row": "train:49740",
+      "rank": 1,
+      "bm25": 14.61
+    },
+    {
+      "group": "V019",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14828",
+      "passage_row": "train:50886",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V019",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14828",
+      "passage_row": "test:9062",
+      "rank": 1,
+      "bm25": 19.39
+    },
+    {
+      "group": "V020",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:2716",
+      "passage_row": "train:21428",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V020",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:2716",
+      "passage_row": "train:2354",
+      "rank": 1,
+      "bm25": 21.2
+    },
+    {
+      "group": "V021",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5292",
+      "passage_row": "train:24286",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V021",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5292",
+      "passage_row": "test:1434",
+      "rank": 2,
+      "bm25": 22.07
+    },
+    {
+      "group": "V022",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:8628",
+      "passage_row": "train:15420",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V022",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:8628",
+      "passage_row": "train:14530",
+      "rank": 1,
+      "bm25": 12.63
+    },
+    {
+      "group": "V023",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:55522",
+      "passage_row": "train:2966",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V023",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:55522",
+      "passage_row": "test:5462",
+      "rank": 1,
+      "bm25": 13.73
+    },
+    {
+      "group": "V024",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5070",
+      "passage_row": "train:56058",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V024",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5070",
+      "passage_row": "test:3160",
+      "rank": 1,
+      "bm25": 28.43
+    },
+    {
+      "group": "V025",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:56274",
+      "passage_row": "train:45654",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V025",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:56274",
+      "passage_row": "train:36974",
+      "rank": 1,
+      "bm25": 18.56
+    },
+    {
+      "group": "V026",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:16012",
+      "passage_row": "train:36634",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V026",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:16012",
+      "passage_row": "train:47504",
+      "rank": 1,
+      "bm25": 17.99
+    },
+    {
+      "group": "V027",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:0",
+      "passage_row": "train:16852",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V027",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:0",
+      "passage_row": "train:3510",
+      "rank": 1,
+      "bm25": 17.03
+    },
+    {
+      "group": "V028",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:3654",
+      "passage_row": "train:49764",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V028",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:3654",
+      "passage_row": "train:17390",
+      "rank": 1,
+      "bm25": 17.94
+    },
+    {
+      "group": "V029",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:16704",
+      "passage_row": "train:28328",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V029",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:16704",
+      "passage_row": "train:21390",
+      "rank": 1,
+      "bm25": 25.12
+    },
+    {
+      "group": "V030",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5348",
+      "passage_row": "train:20808",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V030",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5348",
+      "passage_row": "train:17960",
+      "rank": 1,
+      "bm25": 25.41
+    },
+    {
+      "group": "V031",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:5096",
+      "passage_row": "train:21426",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V031",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:5096",
+      "passage_row": "train:20712",
+      "rank": 1,
+      "bm25": 20.91
+    },
+    {
+      "group": "V032",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:5140",
+      "passage_row": "train:6822",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V032",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:5140",
+      "passage_row": "train:4540",
+      "rank": 1,
+      "bm25": 20.59
+    },
+    {
+      "group": "V033",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:53388",
+      "passage_row": "test:6580",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V033",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:53388",
+      "passage_row": "train:39716",
+      "rank": 1,
+      "bm25": 20.01
+    },
+    {
+      "group": "V034",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:2888",
+      "passage_row": "train:29944",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V034",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:2888",
+      "passage_row": "train:162",
+      "rank": 1,
+      "bm25": 21.59
+    },
+    {
+      "group": "V035",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:17672",
+      "passage_row": "train:53174",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V035",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:17672",
+      "passage_row": "test:3664",
+      "rank": 1,
+      "bm25": 24.31
+    },
+    {
+      "group": "V036",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:3742",
+      "passage_row": "test:5242",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V036",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:3742",
+      "passage_row": "train:24282",
+      "rank": 1,
+      "bm25": 14.86
+    },
+    {
+      "group": "V037",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14754",
+      "passage_row": "train:51848",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V037",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14754",
+      "passage_row": "train:22184",
+      "rank": 1,
+      "bm25": 26.44
+    },
+    {
+      "group": "V038",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:4000",
+      "passage_row": "train:49870",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V038",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:4000",
+      "passage_row": "train:46052",
+      "rank": 1,
+      "bm25": 16.73
+    },
+    {
+      "group": "V039",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:4286",
+      "passage_row": "train:11596",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V039",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:4286",
+      "passage_row": "train:27548",
+      "rank": 1,
+      "bm25": 19.09
+    },
+    {
+      "group": "V040",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:32",
+      "passage_row": "train:36542",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V040",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:32",
+      "passage_row": "train:53140",
+      "rank": 1,
+      "bm25": 19.12
+    },
+    {
+      "group": "V041",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:3944",
+      "passage_row": "train:2324",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V041",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:3944",
+      "passage_row": "train:54746",
+      "rank": 1,
+      "bm25": 12.04
+    },
+    {
+      "group": "V042",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:1350",
+      "passage_row": "train:45368",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V042",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:1350",
+      "passage_row": "train:420",
+      "rank": 1,
+      "bm25": 18.07
+    },
+    {
+      "group": "V043",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:34256",
+      "passage_row": "train:40438",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V043",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:34256",
+      "passage_row": "test:3296",
+      "rank": 1,
+      "bm25": 14.62
+    },
+    {
+      "group": "V044",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:31548",
+      "passage_row": "train:14590",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V044",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:31548",
+      "passage_row": "train:9698",
+      "rank": 1,
+      "bm25": 13.26
+    },
+    {
+      "group": "V045",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14302",
+      "passage_row": "test:5388",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V045",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14302",
+      "passage_row": "test:2368",
+      "rank": 1,
+      "bm25": 30.16
+    },
+    {
+      "group": "V046",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:31812",
+      "passage_row": "train:59230",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V046",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:31812",
+      "passage_row": "train:58338",
+      "rank": 1,
+      "bm25": 17.63
+    },
+    {
+      "group": "V047",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:13670",
+      "passage_row": "train:21394",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V047",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:13670",
+      "passage_row": "test:8452",
+      "rank": 1,
+      "bm25": 15.21
+    },
+    {
+      "group": "V048",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:30660",
+      "passage_row": "train:53386",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V048",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:30660",
+      "passage_row": "train:40486",
+      "rank": 1,
+      "bm25": 14.96
+    },
+    {
+      "group": "V049",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14592",
+      "passage_row": "train:38274",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V049",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14592",
+      "passage_row": "train:36656",
+      "rank": 1,
+      "bm25": 13.62
+    },
+    {
+      "group": "V050",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:17896",
+      "passage_row": "train:45656",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V050",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:17896",
+      "passage_row": "train:2220",
+      "rank": 1,
+      "bm25": 21.19
+    },
+    {
+      "group": "V051",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:17770",
+      "passage_row": "train:45380",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V051",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:17770",
+      "passage_row": "train:11604",
+      "rank": 2,
+      "bm25": 14.42
+    },
+    {
+      "group": "V052",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:55010",
+      "passage_row": "train:3740",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V052",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:55010",
+      "passage_row": "train:53800",
+      "rank": 1,
+      "bm25": 13.27
+    },
+    {
+      "group": "V053",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:57870",
+      "passage_row": "train:14884",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V053",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:57870",
+      "passage_row": "train:47516",
+      "rank": 1,
+      "bm25": 17.83
+    },
+    {
+      "group": "V054",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:3162",
+      "passage_row": "train:21556",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V054",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:3162",
+      "passage_row": "test:5462",
+      "rank": 1,
+      "bm25": 30.49
+    },
+    {
+      "group": "V055",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:59328",
+      "passage_row": "train:24212",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V055",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:59328",
+      "passage_row": "test:3082",
+      "rank": 1,
+      "bm25": 14.24
+    },
+    {
+      "group": "V056",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:3662",
+      "passage_row": "test:3304",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V056",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:3662",
+      "passage_row": "test:1884",
+      "rank": 1,
+      "bm25": 20.56
+    },
+    {
+      "group": "V057",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5786",
+      "passage_row": "train:28324",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V057",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5786",
+      "passage_row": "test:5686",
+      "rank": 1,
+      "bm25": 25.39
+    },
+    {
+      "group": "V058",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:4632",
+      "passage_row": "train:1544",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V058",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:4632",
+      "passage_row": "test:5064",
+      "rank": 1,
+      "bm25": 24.95
+    },
+    {
+      "group": "V059",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:8610",
+      "passage_row": "train:43576",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V059",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:8610",
+      "passage_row": "test:8044",
+      "rank": 1,
+      "bm25": 29.42
+    },
+    {
+      "group": "V060",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:25856",
+      "passage_row": "train:38314",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V060",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:25856",
+      "passage_row": "train:24282",
+      "rank": 1,
+      "bm25": 17.12
+    },
+    {
+      "group": "V061",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:8046",
+      "passage_row": "train:55524",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V061",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:8046",
+      "passage_row": "train:39710",
+      "rank": 1,
+      "bm25": 35.75
+    },
+    {
+      "group": "V062",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:4182",
+      "passage_row": "train:43588",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V062",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:4182",
+      "passage_row": "test:3246",
+      "rank": 1,
+      "bm25": 20.43
+    },
+    {
+      "group": "V063",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14884",
+      "passage_row": "train:15184",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V063",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14884",
+      "passage_row": "train:17576",
+      "rank": 3,
+      "bm25": 18.48
+    },
+    {
+      "group": "V064",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:31788",
+      "passage_row": "train:58586",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V064",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:31788",
+      "passage_row": "train:33298",
+      "rank": 1,
+      "bm25": 13.91
+    },
+    {
+      "group": "V065",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:54458",
+      "passage_row": "train:17326",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V065",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:54458",
+      "passage_row": "train:56504",
+      "rank": 1,
+      "bm25": 15.27
+    },
+    {
+      "group": "V066",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14772",
+      "passage_row": "train:13132",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V066",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14772",
+      "passage_row": "test:4070",
+      "rank": 4,
+      "bm25": 15.28
+    },
+    {
+      "group": "V067",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:6848",
+      "passage_row": "train:54554",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V067",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:6848",
+      "passage_row": "train:11840",
+      "rank": 1,
+      "bm25": 18.65
+    },
+    {
+      "group": "V068",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:2158",
+      "passage_row": "train:15414",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V068",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:2158",
+      "passage_row": "train:60824",
+      "rank": 1,
+      "bm25": 10.91
+    },
+    {
+      "group": "V069",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:17576",
+      "passage_row": "test:5504",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V069",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:17576",
+      "passage_row": "train:33050",
+      "rank": 1,
+      "bm25": 16.3
+    },
+    {
+      "group": "V070",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:17616",
+      "passage_row": "train:22184",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V070",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:17616",
+      "passage_row": "test:5068",
+      "rank": 2,
+      "bm25": 20.15
+    },
+    {
+      "group": "V071",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:6532",
+      "passage_row": "train:46016",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V071",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:6532",
+      "passage_row": "test:4630",
+      "rank": 1,
+      "bm25": 17.41
+    },
+    {
+      "group": "V072",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:4552",
+      "passage_row": "train:3600",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V072",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:4552",
+      "passage_row": "train:24302",
+      "rank": 1,
+      "bm25": 15.84
+    },
+    {
+      "group": "V073",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:13406",
+      "passage_row": "train:21536",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V073",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:13406",
+      "passage_row": "train:24300",
+      "rank": 1,
+      "bm25": 28.3
+    },
+    {
+      "group": "V074",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:13494",
+      "passage_row": "train:162",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V074",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:13494",
+      "passage_row": "train:12558",
+      "rank": 2,
+      "bm25": 17.75
+    },
+    {
+      "group": "V075",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:13354",
+      "passage_row": "train:38340",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V075",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:13354",
+      "passage_row": "train:16160",
+      "rank": 1,
+      "bm25": 19.53
+    },
+    {
+      "group": "V076",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:30752",
+      "passage_row": "train:22214",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V076",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:30752",
+      "passage_row": "train:33582",
+      "rank": 1,
+      "bm25": 16.44
+    },
+    {
+      "group": "V077",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:17200",
+      "passage_row": "train:13572",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V077",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:17200",
+      "passage_row": "test:5460",
+      "rank": 1,
+      "bm25": 23.7
+    },
+    {
+      "group": "V078",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5638",
+      "passage_row": "train:6814",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V078",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5638",
+      "passage_row": "train:33692",
+      "rank": 1,
+      "bm25": 27.71
+    },
+    {
+      "group": "V079",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:216",
+      "passage_row": "train:31512",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V079",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:216",
+      "passage_row": "test:6576",
+      "rank": 1,
+      "bm25": 12.13
+    },
+    {
+      "group": "V080",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:3304",
+      "passage_row": "train:38212",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V080",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:3304",
+      "passage_row": "test:6300",
+      "rank": 2,
+      "bm25": 15.62
+    },
+    {
+      "group": "V081",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:56836",
+      "passage_row": "train:57290",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V081",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:56836",
+      "passage_row": "train:36466",
+      "rank": 1,
+      "bm25": 18.34
+    },
+    {
+      "group": "V082",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:32072",
+      "passage_row": "train:20770",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V082",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:32072",
+      "passage_row": "test:1860",
+      "rank": 1,
+      "bm25": 20.58
+    },
+    {
+      "group": "V083",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:11862",
+      "passage_row": "train:2130",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V083",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:11862",
+      "passage_row": "train:8858",
+      "rank": 1,
+      "bm25": 12.48
+    },
+    {
+      "group": "V084",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:16142",
+      "passage_row": "train:50270",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V084",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:16142",
+      "passage_row": "train:58458",
+      "rank": 1,
+      "bm25": 16.2
+    },
+    {
+      "group": "V085",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:49880",
+      "passage_row": "train:36466",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V085",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:49880",
+      "passage_row": "train:50280",
+      "rank": 1,
+      "bm25": 20.73
+    },
+    {
+      "group": "V086",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:60792",
+      "passage_row": "train:40390",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V086",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:60792",
+      "passage_row": "train:51116",
+      "rank": 1,
+      "bm25": 17.98
+    },
+    {
+      "group": "V087",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:28314",
+      "passage_row": "test:7534",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V087",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:28314",
+      "passage_row": "train:32828",
+      "rank": 1,
+      "bm25": 18.36
+    },
+    {
+      "group": "V088",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:5496",
+      "passage_row": "train:12790",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V088",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:5496",
+      "passage_row": "test:5068",
+      "rank": 1,
+      "bm25": 16.8
+    },
+    {
+      "group": "V089",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:60708",
+      "passage_row": "train:45406",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V089",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:60708",
+      "passage_row": "test:1860",
+      "rank": 1,
+      "bm25": 13.54
+    },
+    {
+      "group": "V090",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:38146",
+      "passage_row": "train:50674",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V090",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:38146",
+      "passage_row": "train:51832",
+      "rank": 1,
+      "bm25": 10.78
+    },
+    {
+      "group": "V091",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:28370",
+      "passage_row": "train:20472",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V091",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:28370",
+      "passage_row": "test:7628",
+      "rank": 1,
+      "bm25": 12.81
+    },
+    {
+      "group": "V092",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:33598",
+      "passage_row": "train:47494",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V092",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:33598",
+      "passage_row": "train:40386",
+      "rank": 1,
+      "bm25": 13.48
+    },
+    {
+      "group": "V093",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:30730",
+      "passage_row": "train:50898",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V093",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:30730",
+      "passage_row": "test:2646",
+      "rank": 1,
+      "bm25": 18.61
+    },
+    {
+      "group": "V094",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:9116",
+      "passage_row": "train:16334",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V094",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:9116",
+      "passage_row": "train:15656",
+      "rank": 1,
+      "bm25": 26.44
+    },
+    {
+      "group": "V095",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:14544",
+      "passage_row": "train:53816",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V095",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:14544",
+      "passage_row": "train:36406",
+      "rank": 1,
+      "bm25": 16.76
+    },
+    {
+      "group": "V096",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:18698",
+      "passage_row": "train:11850",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V096",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:18698",
+      "passage_row": "test:2792",
+      "rank": 1,
+      "bm25": 22.06
+    },
+    {
+      "group": "V097",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:172",
+      "passage_row": "train:8828",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V097",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:172",
+      "passage_row": "test:5526",
+      "rank": 1,
+      "bm25": 14.38
+    },
+    {
+      "group": "V098",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:59234",
+      "passage_row": "train:38294",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V098",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:59234",
+      "passage_row": "train:41152",
+      "rank": 1,
+      "bm25": 12.18
+    },
+    {
+      "group": "V099",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "test:1896",
+      "passage_row": "train:36590",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V099",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "test:1896",
+      "passage_row": "train:41192",
+      "rank": 2,
+      "bm25": 30.02
+    },
+    {
+      "group": "V100",
+      "pool": "validation",
+      "difficulty": "쉬움",
+      "question_row": "train:36646",
+      "passage_row": "train:418",
+      "rank": 1,
+      "bm25": null
+    },
+    {
+      "group": "V100",
+      "pool": "validation",
+      "difficulty": "어려움",
+      "question_row": "train:36646",
+      "passage_row": "train:57320",
+      "rank": 1,
+      "bm25": 20.85
+    }
+  ]
+}
